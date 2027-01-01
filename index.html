@@ -364,7 +364,7 @@ async function show(){
   await friends();
 }
 // Fill these two in after creating a free Cloudinary account
-const CLOUD='',PRESET='';
+const CLOUD='pldemiq8',PRESET='Deodar';
 let started2=false;
 const el=(tag,text,click)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(click){e.type='button';e.onclick=()=>Promise.resolve(click(e)).catch(fail)}return e};
 const C=(...p)=>S.collection(db,...p),now=()=>S.serverTimestamp();
