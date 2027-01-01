@@ -78,21 +78,43 @@ h1.pt{font-size:2.4rem;margin:8px 0}
 .list{padding:4px 14px}button.set{display:flex;align-items:center;gap:12px;width:100%;background:none;border-radius:0;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.18);text-align:left}button.set:last-child{border:0}.set i{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-style:normal}.set span{margin-left:auto;opacity:.8}
 #chipsT{display:flex;gap:6px;margin-top:8px}#chipsT button{padding:5px 12px;font-size:.8rem;background:rgba(255,255,255,.08)}#chipsT button.on{background:#1e88ff}#ni{font-size:.85rem;margin:2px 0 8px}
 @media(max-height:800px){#hc{display:none}}
+
+body.auth,body.more{background:linear-gradient(#cfe4ff,#f6f9ff 320px) #f6f9ff;color:#0b1b46}body.auth:before,body.more:before{display:none}
+body.auth small,body.more small{color:#55627a}body.auth a,body.more a{color:#0a6cf0}
+body.auth .card,body.more .card{background:#fff;border-color:#e3ecfa;box-shadow:0 6px 20px rgba(40,90,170,.08);backdrop-filter:none}
+body.more .hd{border-color:#e3ecfa}body.more nav{background:#fff!important;border-color:#e3ecfa}body.more nav button{color:#55627a;background:#e6f0ff}body.more nav button.off{background:none}body.more nav button:not(.off){color:#0a6cf0}
+#login{background:none!important;border:0!important;box-shadow:none!important;padding:8px 6px}
+#login .brand{font-size:2.3rem;font-weight:800;margin:6px 0 0}.brand b{color:#0a6cf0}#login h3{font-size:1.6rem;margin:20px 0 4px}#login .sub{color:#55627a;margin:0 0 14px}
+#login .top{display:flex;justify-content:flex-end}#login label.f{font-weight:600;margin-bottom:-4px}
+#login .in{border:1px solid #c9dbf5}#login .white{border:1px solid #dde6f5;box-shadow:0 4px 12px rgba(40,90,170,.08)}
+#login #sub{background:linear-gradient(#27a4fb,#0a78f0);color:#fff;font-weight:600;min-height:54px}#login .link{color:#0a6cf0}#login .err{color:#b42318}
+#login .or:before,#login .or:after{background:#d5e0f2}#login #guest{background:#e6f0ff;color:#0a4fb0}#login .inst{background:none;color:#0a6cf0;border:1px solid #c9dbf5}
+#mini{display:flex;margin:14px 0;background:#eaf2ff;border:1px solid #d5e4fb;border-radius:18px;padding:10px}#mini:empty{display:none}#mini div{flex:1;font-size:.8rem}#mini b{display:block;font-size:1.3rem}#mini .wi{color:#5b7bb5}#mini path[fill="#eef4ff"]{fill:#b9cdee}
+.legal{font-size:.8rem;color:#55627a}
+.prof{display:flex;gap:14px;align-items:center}#av{width:72px;height:72px;border-radius:50%;background:linear-gradient(#5db4ff,#0a6cf0);color:#fff;display:grid;place-items:center;font-size:2rem;font-weight:600;flex:none}#hi{font-size:1.35rem;font-weight:700;display:block;word-break:break-all}.badge{display:inline-block;background:#e6f0ff;color:#0a6cf0;border-radius:8px;padding:2px 10px;font-size:.8rem}
+.sec{font-size:.8rem;color:#6b7690;margin:18px 12px 0;text-transform:uppercase}
+body.more button.set{color:#0b1b46;border-color:#e8eef9}.set i{color:#fff}.set span:after{content:" ›";font-size:1.2rem}
+#out{width:100%;background:#ffe3e3;color:#c81e1e;font-weight:600;min-height:52px;border-radius:18px}#del{background:none;color:#6b7690;text-decoration:underline;width:100%}
+body.more #favs button{background:#e6f0ff;color:#0b1b46}
+body.auth.dark,body.more.dark{background:#05070c;color:#eef4ff}body.dark .card,body.dark #mini{background:#121a2b!important;border-color:#24304a}body.dark button.set,body.dark.auth .sub,body.dark .legal{color:#eef4ff!important}body.dark.more nav{background:#05070c!important}
 </style></head><body><main>
-<section id="login" class="card"><svg width="76" height="76" viewBox="0 0 64 64" aria-label="Deodar Forecasting logo"><circle cx="44" cy="18" r="10" fill="#ffc34d"/><path d="M26 8l11 15h-6l11 14h-7l12 15H5l12-15h-7l11-14h-6z" fill="#fff"/><rect x="23" y="52" width="6" height="8" fill="#fff"/></svg><h2 style="margin:6px 0">Deodar Forecasting</h2><p id="wel">Welcome back</p>
-<div id="extra"><button id="gg" class="white"><b style="color:#4285f4">G</b> Continue with Google</button><button id="ap" class="black">Continue with Apple</button><button id="pt">Continue with phone (OTP)</button>
-<div id="pbox" class="hide"><div class="in"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><input id="ph" type="tel" placeholder="+91 phone number"></div><div class="err" id="e-ph"></div><button id="otp">Send OTP</button><div class="in hide" id="cw"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3"/></svg><input id="code" inputmode="numeric" placeholder="Enter OTP"></div><div class="err" id="e-code"></div><button id="ver" class="hide">Verify OTP</button><div id="cap"></div></div></div>
+<section id="login" class="card"><div class="top"><button type="button" class="link" data-p="contact">Help</button></div>
+<img src="icon-192.png" width="84" height="84" alt="Deodar Forecasting logo" style="border-radius:20px"><h2 class="brand">Deodar <b>Forecasting</b></h2><p class="sub">Weather for Jammu &amp; Kashmir.</p>
+<h3 id="wel">Welcome back</h3><p class="sub">Log in to see live weather, hourly forecasts and alerts near you.</p>
+<div id="extra"><button id="gg" class="white"><b style="color:#4285f4">G</b> Continue with Google</button></div>
 <div class="or">or continue with email</div>
-<form id="lf" novalidate><div class="in"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><input id="em" type="email" placeholder="Email" autocomplete="email"></div><div class="err" id="e-em"></div>
-<div class="in"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><input id="pw" type="password" placeholder="Password (6+ characters)"><button type="button" id="eye" aria-label="Show password"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div><div class="err" id="e-pw"></div>
+<form id="lf" novalidate><label class="f" for="em">Email address</label><div class="in"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><input id="em" type="email" placeholder="you@example.com" autocomplete="email"></div><div class="err" id="e-em"></div>
+<label class="f" for="pw">Password</label><div class="in"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><input id="pw" type="password" placeholder="Enter your password"><button type="button" id="eye" aria-label="Show password"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div><div class="err" id="e-pw"></div>
 <div class="row" style="justify-content:space-between"><label><input type="checkbox" id="rem" checked> Remember me</label><button type="button" id="fg" class="link">Forgot password?</button></div>
-<label><input type="checkbox" id="age"> I am 13 or older and accept the <a href="#" data-p="terms">Terms</a> and <a href="#" data-p="privacy">Privacy Policy</a></label><div class="err" id="e-age"></div>
-<button id="sub">Sign in</button><div class="err" id="e-form"></div></form>
-<p><span id="q2">New here?</span> <button type="button" id="up" class="link">Sign up</button></p>
-<button id="guest" class="off" style="width:100%">Continue as guest</button><button type="button" class="inst" style="width:100%;margin-top:10px">⬇ Install app</button><p class="insth hide"></p></section>
+<button id="sub">Log In →</button><div class="err" id="e-form"></div></form>
+<p><span id="q2">Don't have an account?</span> <button type="button" id="up" class="link">Sign up</button></p>
+<button id="guest" style="width:100%">Continue as guest</button>
+<div id="mini"></div>
+<button type="button" class="inst" style="width:100%">⬇ Install app</button><p class="insth hide"></p>
+<p class="legal">By continuing you confirm you are 13 or older and agree to our <a href="#" data-p="terms">Terms</a> and <a href="#" data-p="privacy">Privacy Policy</a>.</p></section>
 <section id="app" class="hide">
 <div data-pg="home"><form id="sf" class="row"><input id="q" placeholder="Search city or village"><button>🔍</button><button type="button" id="gps">📍</button></form><div id="res"></div>
-<div id="msg" class="low"></div><div id="now">Loading…</div></div>
+<button type="button" id="mine" style="width:100%">📍 Use my precise location</button><div id="msg" class="low"></div><div id="now">Loading…</div></div>
 <div data-pg="forecast" class="hide"><div class="row"><button data-t="today">Today</button><button data-t="days" class="off">7 days</button><button data-t="month" class="off">1 month</button></div><div id="view" class="card"></div></div>
 <div data-pg="map" class="hide"><div id="map"></div>
 <div id="rh" class="ov"><button id="menu" class="gl" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div><b id="rn">Kishtwar</b><br><small>Jammu &amp; Kashmir</small></div><span class="row" style="flex-wrap:nowrap"><button id="rs" class="gl" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg></button><button id="bell" class="gl" aria-label="Alerts"><svg viewBox="0 0 24 24"><path d="M6 16V10a6 6 0 0112 0v6l2 2H4zM10 21h4"/></svg></button></span></div>
@@ -103,16 +125,16 @@ h1.pt{font-size:2.4rem;margin:8px 0}
 <div id="ni"></div><div id="tl"><button id="play" aria-label="Play">▶</button><input type="range" id="sl" min="0" max="14" value="2" aria-label="Time"></div>
 <div id="chipsT"><button data-s="1">-1h</button><button data-s="2" class="on">Now</button><button data-s="3">+1h</button><button data-s="4">+2h</button></div><div id="leg"></div><div id="legt"></div><div id="hc"></div></div></div>
 <div data-pg="more" class="hide"><h1 class="pt">More</h1>
-<div class="card"><small id="hi"></small><div id="cur"></div></div>
-<div class="card list"><button class="set" id="unit"><i style="background:#f97316">°</i>Temperature<span id="uv_t"></span></button><button class="set" id="wu"><i style="background:#0d9488">≋</i>Wind speed<span id="uv_w"></span></button><button class="set" id="dark"><i style="background:#2563eb">☾</i>Dark mode<span id="uv_d"></span></button><button class="set" id="fav"><i style="background:#db2777">☆</i>Save this city<span id="uv_f"></span></button></div>
-<div class="card"><div class="hd">Saved locations</div><div id="favs"></div></div>
-<div class="card"><div class="hd">App</div><button type="button" class="inst">⬇ Install app</button><p class="insth hide"></p></div>
-<div class="card"><div class="hd">Account</div><div class="row"><button id="out">Sign out</button><button id="del" class="off">Delete my account and data</button></div></div>
-<details class="card"><summary><b>Legal, privacy and contact</b></summary><div id="links"></div></details>
-<p><small>Data: <a href="https://open-meteo.com/">Open-Meteo</a>, radar: <a href="https://www.rainviewer.com/">RainViewer</a>, map © OpenStreetMap.</small></p></div>
+<div class="card prof"><div id="av">G</div><div style="min-width:0"><b id="hi"></b><span class="badge">✓ Free</span><div id="cur" class="hide"></div></div></div>
+<div class="sec">Settings</div><div class="card list"><button type="button" class="set" id="unit"><i style="background:#f97316">°</i>Temperature<span id="uv_t"></span></button><button type="button" class="set" id="wu"><i style="background:#0d9488">≋</i>Wind speed<span id="uv_w"></span></button><button type="button" class="set" id="dark"><i style="background:#7c3aed">☾</i>Dark mode<span id="uv_d"></span></button><button type="button" class="set" id="fav"><i style="background:#db2777">☆</i>Save this city<span id="uv_f"></span></button><button type="button" class="set" id="ml"><i style="background:#0891b2">⚲</i>Saved locations<span id="uv_n"></span></button><button type="button" class="set" id="wa"><i style="background:#e11d48">!</i>Weather alerts<span ></span></button></div>
+<div class="sec">General</div><div class="card list"><button type="button" class="set inst" data-x><i style="background:#16a34a">⬇</i>Install app<span ></span></button><button type="button" class="set" data-p="privacy"><i style="background:#64748b">⛨</i>Privacy &amp; Data<span ></span></button><button type="button" class="set" data-p="contact"><i style="background:#f59e0b">?</i>Help &amp; Support<span ></span></button><button type="button" class="set" data-p="disc"><i style="background:#2563eb">i</i>About &amp; Disclaimer<span ></span></button></div><p class="insth hide"></p>
+<div class="card" id="favc"><div class="hd">Saved locations</div><div id="favs"></div></div>
+<details class="card"><summary><b>All legal pages</b></summary><div id="links"></div></details>
+<button id="out">Log Out</button><button type="button" id="del">Delete my account and data</button>
+<p style="text-align:center"><small>Deodar Forecasting<br>Data: <a href="https://open-meteo.com/">Open-Meteo</a>, radar: <a href="https://www.rainviewer.com/">RainViewer</a>, map © OpenStreetMap.</small></p></div>
 </section>
 <section id="doc" class="card hide"><button id="back">← Back</button><div id="legal"></div></section>
-</main><nav class="hide"><button data-go="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Home</button><button data-go="map"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg>Radar</button><button data-go="forecast" data-tab="today"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Hourly</button><button data-go="forecast" data-tab="days"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Daily</button><button data-go="more"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Settings</button></nav>
+</main><nav class="hide"><button data-go="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Home</button><button data-go="map"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg>Radar</button><button data-go="forecast" data-tab="today"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Hourly</button><button data-go="forecast" data-tab="days"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Daily</button><button data-go="more"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>More</button></nav>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 // Paste your Firebase web config here to switch on accounts.
@@ -176,7 +198,7 @@ ${tile('Pressure',n(c.pressure_msl),'hPa')}
 ${tile('Moon','<span style="font-size:1.1rem">'+moon()+'</span>')}
 ${tile('Rain chance',n(d.precipitation_probability_max[0],'%'),'<p>Today</p>')}
 </div><div class="card grid" id="air">${air||cell('Air quality','—')}</div>`;settings()}
-function settings(){$('uv_t').textContent=F_?'Fahrenheit':'Celsius';$('uv_w').textContent=MPH?'mph':'km/h';$('uv_d').textContent=document.body.classList.contains('dark')?'On':'Off';$('uv_f').textContent=getF().some(p=>p.n===place.n)?'Saved':'';
+function settings(){$('uv_t').textContent=F_?'Fahrenheit':'Celsius';$('uv_w').textContent=MPH?'mph':'km/h';$('uv_d').textContent=document.body.classList.contains('dark')?'On':'Off';$('uv_f').textContent=getF().some(p=>p.n===place.n)?'Saved':'';$('uv_n').textContent=getF().length+' saved';
 if(F)$('cur').innerHTML=`<h2 style="margin:4px 0">${esc(place.n)}</h2>${T(F.current.temperature_2m)} · ${w(F.current.weather_code)[1]}`}
 $('now').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;sel=+b.dataset.d;page('forecast','days');$('dd').scrollIntoView()};
 function hours(day){const h=F.hourly;return '<div class="hours">'+h.time.map((t,i)=>t.startsWith(day)?`<div class="cell"><small>${t.slice(11)}</small><br>${w(h.weather_code[i],h.is_day[i]===0)[0]}<br><b>${T(h.temperature_2m[i])}</b><br><small>💧${n(h.precipitation_probability[i],'%')}<br>${n(h.precipitation[i],' mm',1)}<br>💨${WS(h.wind_speed_10m[i])} ${dir(h.wind_direction_10m[i])}<br>Hum ${n(h.relative_humidity_2m[i],'%')}</small></div>`:'').join('')+'</div>'}
@@ -226,7 +248,14 @@ const ms=P.map(p=>L.marker([p.a,p.o],{icon:L.divIcon({className:'mk',html:'• '
 const tidy=()=>{const used=[];ms.forEach(m=>{const q=map.project(m.getLatLng(),map.getZoom());if(used.some(u=>Math.abs(u.x-q.x)<95&&Math.abs(u.y-q.y)<30))m.remove();else{used.push(q);m.addTo(map)}})};map.on('zoomend',tidy);tidy();draw();grid()}
 $('zi').onclick=()=>map&&map.zoomIn();$('zo').onclick=()=>map&&map.zoomOut();$('loc').onclick=()=>$('gps').onclick();
 $('menu').onclick=()=>page('more');$('rs').onclick=()=>{page('home');$('q').focus()};$('bell').onclick=()=>{page('home');setTimeout(()=>{const a=$('al');a&&a.scrollIntoView({behavior:'smooth'})},100)};
-$('gps').onclick=()=>{if(!navigator.geolocation){$('msg').textContent='GPS is not supported here.';return}$('msg').textContent='Finding you…';navigator.geolocation.getCurrentPosition(g=>go({n:'My location',a:g.coords.latitude,o:g.coords.longitude}),()=>$('msg').textContent='Location was not shared. Allow location access, or search your town.',{enableHighAccuracy:true,timeout:15000})};
+const tell=t=>{$('msg').textContent=t;if(document.body.classList.contains('radar'))$('tm').textContent=t};
+function locate(){if(!navigator.geolocation){tell('GPS is not supported here.');return}tell('Finding you…');
+navigator.geolocation.getCurrentPosition(async g=>{const a=g.coords.latitude,o=g.coords.longitude,m=Math.round(g.coords.accuracy);let name='My location';
+try{const r=(await get(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=16&accept-language=en&lat=${a}&lon=${o}`)).address||{};name=r.hamlet||r.village||r.neighbourhood||r.suburb||r.town||r.city||r.county||name}catch(e){}
+ls('gps','1');go({n:name,a,o});if(map)map.setView([a,o],m>1000?11:14);
+$('msg').textContent=m>1000?`Only approximate (within ${(m/1000).toFixed(1)} km). Turn on GPS and Precise location, then tap again.`:`Your location, accurate to about ${m} m.`},
+e=>tell(e.code===1?'Location is blocked. Allow Location for this site or app, then tap again.':'Could not find you. Turn on GPS and try near a window or outside.'),{enableHighAccuracy:true,timeout:20000,maximumAge:0})}
+$('gps').onclick=$('mine').onclick=locate;
 $('sf').onsubmit=async e=>{e.preventDefault();const q=$('q').value.trim();if(!q)return;$('res').textContent='Searching…';const local=P.filter(p=>p.n.toLowerCase().includes(q.toLowerCase()));let far=[];
 try{far=((await get(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=10&countryCode=IN`)).results||[]).filter(r=>/jammu|kashmir/i.test(r.admin1||'')).map(r=>({n:r.name+(r.admin2?', '+r.admin2:''),a:r.latitude,o:r.longitude}))}catch(e){}
 const all=[...local,...far];$('res').innerHTML=all.length?'':'No match. Tap the spot on the map instead.';all.forEach(p=>{const b=document.createElement('button');b.className='day';b.textContent=p.n;b.onclick=()=>{$('res').textContent='';go(p)};$('res').append(b)})};
@@ -236,30 +265,26 @@ let A=null,au=null,started=false;
 const say=(t,k='form')=>{$('e-'+k).textContent=t};const clear=()=>document.querySelectorAll('.err').forEach(e=>e.textContent='');
 function page(p,t){document.querySelectorAll('[data-pg]').forEach(e=>e.classList.toggle('hide',e.dataset.pg!==p));if(t){tab=t;tabs();view()}
 document.querySelectorAll('[data-go]').forEach(b=>b.className=b.dataset.go===p&&(!b.dataset.tab||(b.dataset.tab==='today')===(tab==='today'))?'':'off');
-document.body.classList.toggle('radar',p==='map');if(p==='map'){initMap();setTimeout(()=>{if(map){map.invalidateSize();map.setView([place.a,place.o],map.getZoom())}},100)}}
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{$('doc').classList.add('hide');$('app').classList.remove('hide');page(b.dataset.go,b.dataset.tab)});
-function enter(name){$('login').classList.add('hide');$('doc').classList.add('hide');$('app').classList.remove('hide');document.querySelector('nav').classList.remove('hide');$('hi').textContent=name;const gu=!!ls('guest');$('out').textContent=gu?'Sign in':'Sign out';$('del').textContent=gu?'Clear saved data':'Delete my account and data';page('home');favs();settings();if(!started){started=true;load(place)}}
+document.body.classList.toggle('radar',p==='map');document.body.classList.toggle('more',p==='more');scrollTo(0,0);if(p==='map'){initMap();setTimeout(()=>{if(map){map.invalidateSize();map.setView([place.a,place.o],map.getZoom())}},100)}}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{if(!started)return;$('doc').classList.add('hide');$('app').classList.remove('hide');page(b.dataset.go,b.dataset.tab)});
+function enter(name){$('login').classList.add('hide');$('doc').classList.add('hide');$('app').classList.remove('hide');document.querySelector('nav').classList.remove('hide');$('hi').textContent=name;const gu=!!ls('guest');$('out').textContent=gu?'Sign in':'Log Out';$('av').textContent=(name||'G')[0].toUpperCase();$('del').textContent=gu?'Clear saved data':'Delete my account and data';document.body.classList.remove('auth');page('home');favs();settings();if(!started){started=true;load(place);if(ls('gps'))locate()}}
 let mode='in',conf,cap;
 $('eye').onclick=()=>{const p=$('pw');p.type=p.type==='password'?'text':'password';$('eye').setAttribute('aria-label',p.type==='text'?'Hide password':'Show password');$('eye').style.color=p.type==='text'?'#2f6fed':''};
-const aged=()=>{if($('age').checked)return true;say('Tick this box to continue.','age');return false};
-$('guest').onclick=()=>{clear();if(!aged())return;ls('guest','1');enter('Guest')};
+
+$('guest').onclick=()=>{clear();ls('guest','1');enter('Guest')};
 async function fb(){if(!FIREBASE.apiKey){say('Accounts are not set up yet. Use guest mode for now.');throw 0}
 if(!au){const v='https://www.gstatic.com/firebasejs/10.12.2/';const app=await import(v+'firebase-app.js');A=await import(v+'firebase-auth.js');au=A.getAuth(app.initializeApp(FIREBASE));
-A.onAuthStateChanged(au,u=>{if(!u)return;if(u.providerData[0]?.providerId==='password'&&!u.emailVerified){say('Check your email and tap the verification link, then sign in.');return}enter(u.displayName||u.email||u.phoneNumber||'Signed in')})}return au}
-const MSG={'auth/invalid-credential':['Wrong email or password.','pw'],'auth/email-already-in-use':['This email already has an account.','em'],'auth/invalid-email':['Enter a valid email.','em'],'auth/weak-password':['Use a stronger password.','pw'],'auth/invalid-phone-number':['Enter the number with +91.','ph'],'auth/invalid-verification-code':['That OTP is not correct.','code']};
-async function run(btn,f,needAge=true,at='form'){clear();if(needAge&&!aged())return;btn.classList.add('loading');try{await fb();await A.setPersistence(au,$('rem').checked?A.browserLocalPersistence:A.browserSessionPersistence);await f()}catch(e){if(e){const m=MSG[e.code];m?say(m[0],m[1]):say('That did not work. Please try again.',at)}}finally{btn.classList.remove('loading')}}
+A.onAuthStateChanged(au,u=>{if(!u)return;if(u.providerData[0]?.providerId==='password'&&!u.emailVerified){say('Check your email and tap the verification link, then sign in.');return}enter(u.displayName||u.email||'Signed in')})}return au}
+const MSG={'auth/invalid-credential':['Wrong email or password.','pw'],'auth/email-already-in-use':['This email already has an account.','em'],'auth/invalid-email':['Enter a valid email.','em'],'auth/weak-password':['Use a stronger password.','pw']};
+async function run(btn,f){clear();btn.classList.add('loading');try{await fb();await A.setPersistence(au,$('rem').checked?A.browserLocalPersistence:A.browserSessionPersistence);await f()}catch(e){if(e){const m=MSG[e.code];m?say(m[0],m[1]):say('That did not work. Please try again.')}}finally{btn.classList.remove('loading')}}
 const mailOk=()=>{if(/^\S+@\S+\.\S+$/.test($('em').value.trim()))return true;say('Enter a valid email.','em');return false};
 $('lf').onsubmit=e=>{e.preventDefault();clear();if(!mailOk())return;if($('pw').value.length<6)return say('Password needs 6 or more characters.','pw');const m=$('em').value.trim(),p=$('pw').value;
 run($('sub'),async()=>{if(mode==='up'){const r=await A.createUserWithEmailAndPassword(au,m,p);await A.sendEmailVerification(r.user);say('Account created. Check your email to verify it.')}else{const r=await A.signInWithEmailAndPassword(au,m,p);if(!r.user.emailVerified){await A.sendEmailVerification(r.user);say('Verify your email first. We sent a new link.')}else enter(r.user.email)}})};
-$('up').onclick=()=>{clear();mode=mode==='in'?'up':'in';const u=mode==='up';$('sub').textContent=u?'Create account':'Sign in';$('wel').textContent=u?'Create your account':'Welcome back';$('q2').textContent=u?'Already have an account?':'New here?';$('up').textContent=u?'Sign in':'Sign up';$('fg').classList.toggle('hide',u)};
-$('fg').onclick=()=>{clear();if(!mailOk())return;run($('fg'),async()=>{await A.sendPasswordResetEmail(au,$('em').value.trim());say('If that email has an account, a reset link is on the way.')},false)};
+$('up').onclick=()=>{clear();mode=mode==='in'?'up':'in';const u=mode==='up';$('sub').textContent=u?'Create account':'Log In →';$('wel').textContent=u?'Create your account':'Welcome back';$('q2').textContent=u?'Already have an account?':"Don't have an account?";$('up').textContent=u?'Log in':'Sign up';$('fg').classList.toggle('hide',u)};
+$('fg').onclick=()=>{clear();if(!mailOk())return;run($('fg'),async()=>{await A.sendPasswordResetEmail(au,$('em').value.trim());say('If that email has an account, a reset link is on the way.')})};
 $('gg').onclick=()=>run($('gg'),()=>A.signInWithPopup(au,new A.GoogleAuthProvider()));
-$('ap').onclick=()=>run($('ap'),()=>A.signInWithPopup(au,new A.OAuthProvider('apple.com')));
-$('pt').onclick=()=>$('pbox').classList.toggle('hide');
-$('otp').onclick=()=>run($('otp'),async()=>{cap=cap||new A.RecaptchaVerifier(au,'cap',{size:'invisible'});conf=await A.signInWithPhoneNumber(au,$('ph').value.replace(/\s/g,''),cap);$('cw').classList.remove('hide');$('ver').classList.remove('hide');say('OTP sent.','ph')},true,'ph');
-$('ver').onclick=()=>run($('ver'),()=>conf.confirm($('code').value.trim()),true,'code');
 $('out').onclick=async()=>{ls('guest',null);if(au)await A.signOut(au);location.reload()};
-$('del').onclick=async()=>{if(!confirm(ls('guest')?'Clear saved cities and settings on this device?':'Delete your account and saved data?'))return;try{if(au&&au.currentUser)await A.deleteUser(au.currentUser);['guest','favs','unit','wind','dark'].forEach(k=>ls(k,null));location.reload()}catch(e){alert('Sign out, sign in again, then delete.')}};
+$('del').onclick=async()=>{if(!confirm(ls('guest')?'Clear saved cities and settings on this device?':'Delete your account and saved data?'))return;try{if(au&&au.currentUser)await A.deleteUser(au.currentUser);['guest','favs','unit','wind','dark','gps'].forEach(k=>ls(k,null));location.reload()}catch(e){alert('Sign out, sign in again, then delete.')}};
 const redo=()=>{if(F){now();view();rx()}settings()};$('unit').onclick=()=>{F_=!F_;ls('unit',F_?'f':null);redo()};$('wu').onclick=()=>{MPH=!MPH;ls('wind',MPH?'m':null);redo()};
 $('dark').onclick=()=>{ls('dark',document.body.classList.toggle('dark')?'1':null);settings()};
 const getF=()=>{try{return JSON.parse(ls('favs'))||[]}catch(e){return[]}};
@@ -274,21 +299,23 @@ terms:['Terms & Conditions',`This free service shows weather information for gen
 cookies:['Cookie Policy',`The site uses browser storage for sign-in and your settings. Firebase and reCAPTCHA may set their own cookies. We use no advertising or tracking cookies. You can clear them in your browser.`],
 refund:['Refund Policy',`The service is free and takes no payments, so there is nothing to refund.`],
 cancel:['Cancellation Policy',`There are no paid plans or subscriptions. You can stop using the service at any time.`],
-delete:['Data Deletion',`Open Settings and choose "Delete my account and data" (guests: "Clear saved data").`],
+delete:['Data Deletion',`Open More and choose "Delete my account and data" (guests: "Clear saved data").`],
 rights:['Your Rights',`You can ask to see, correct or delete your personal data, and withdraw consent, including under India's data protection law. Use the Contact Us page.`],
 age:['Age Limit',`You must be 13 or older. If you are under 18, use the service only with a parent or guardian's permission.`],
-third:['Third-party Services',`Open-Meteo (weather, air quality, place search), RainViewer (radar), OpenStreetMap (map tiles), Google Firebase (sign-in), GitHub Pages (hosting), cdnjs (map code). They receive technical data such as your IP address.`],
+third:['Third-party Services',`Open-Meteo (weather, air quality, place search), RainViewer (radar), OpenStreetMap (map tiles and place names), Google Firebase (sign-in), GitHub Pages (hosting), cdnjs (map code). They receive technical data such as your IP address.`],
 ads:['Ads Policy',`The site shows no ads. If this changes, this page will be updated first.`],
-location:['Location Data',`Your location is used only after you allow it. The coordinates are sent to Open-Meteo to fetch the weather. This site does not save them unless you save the place as a favourite, which stays in your browser.`],
+location:['Location Data',`Your location is used only after you allow it. The coordinates are sent to Open-Meteo to fetch the weather, and to OpenStreetMap (Nominatim) to find the place name. Your browser remembers that you turned location on, so it can find you next time. This site does not save them unless you save the place as a favourite, which stays in your browser.`],
 end:['Account Termination',`Accounts used to misuse or attack the service may be suspended or removed. You can delete yours at any time.`],
 disc:['Disclaimer',`Forecasts are estimates and can be wrong, especially in mountains. Do not rely on this site for safety decisions, travel in snow or flood risk. Follow official IMD and district warnings. Alerts here are automatic and not official.`],
 contact:['Contact Us',`A contact email will be added soon.`]};
-function doc(k){const d=DOCS[k];$('legal').innerHTML=`<h2>${d[0]}</h2><p>${d[1]}</p><small>${U}</small>`;$('login').classList.add('hide');$('app').classList.add('hide');$('doc').classList.remove('hide');scrollTo(0,0)}
+function doc(k){const d=DOCS[k];$('legal').innerHTML=`<h2>${d[0]}</h2><p>${d[1]}</p><small>${U}</small>`;$('login').classList.add('hide');$('app').classList.add('hide');$('doc').classList.remove('hide');document.body.classList.remove('auth','more');scrollTo(0,0)}
 Object.entries(DOCS).forEach(([k,d])=>{const b=document.createElement('button');b.textContent=d[0];b.onclick=()=>doc(k);$('links').append(b)});
 document.querySelectorAll('[data-p]').forEach(a=>a.onclick=e=>{e.preventDefault();doc(a.dataset.p)});
-$('back').onclick=()=>{$('doc').classList.add('hide');(started?$('app'):$('login')).classList.remove('hide')};
+$('back').onclick=()=>{document.body.classList.toggle('auth',!started);document.body.classList.toggle('more',started&&!document.querySelector('[data-pg=more]').classList.contains('hide'));$('doc').classList.add('hide');(started?$('app'):$('login')).classList.remove('hide')};
 F_=ls('unit')==='f';MPH=ls('wind')==='m';if(ls('dark'))document.body.classList.add('dark');
-if(ls('guest'))enter('Guest');else if(FIREBASE.apiKey)fb();
+$('ml').onclick=()=>$('favc').scrollIntoView({behavior:'smooth'});$('wa').onclick=()=>$('bell').onclick();
+if(ls('guest'))enter('Guest');else{document.body.classList.add('auth');if(FIREBASE.apiKey)fb();
+get(`https://api.open-meteo.com/v1/forecast?latitude=33.31&longitude=75.77&${TZ}&forecast_days=3&daily=weather_code,temperature_2m_max`).then(f=>{const d=f.daily;$('mini').innerHTML=d.time.slice(0,3).map((t,i)=>`<div>${w(d.weather_code[i])[0]} ${i===0?'Today':i===1?'Tomorrow':date(t).split(/[ ,]/)[0]}<b>${Math.round(d.temperature_2m_max[i])}°</b>${w(d.weather_code[i])[1]}</div>`).join('')}).catch(()=>{})}
 
 // Installable app
 let ask=null;const insts=document.querySelectorAll('.inst'),hint=t=>document.querySelectorAll('.insth').forEach(e=>{e.textContent=t;e.classList.toggle('hide',!t)});
