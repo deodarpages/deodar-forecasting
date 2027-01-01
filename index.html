@@ -130,12 +130,13 @@ body.auth.dark,body.more.dark{background:#05070c;color:#eef4ff}body.dark .card,b
 <div class="sec">General</div><div class="card list"><button type="button" class="set inst" data-x><i style="background:#16a34a">⬇</i>Install app<span ></span></button><button type="button" class="set" data-p="privacy"><i style="background:#64748b">⛨</i>Privacy &amp; Data<span ></span></button><button type="button" class="set" data-p="contact"><i style="background:#f59e0b">?</i>Help &amp; Support<span ></span></button><button type="button" class="set" data-p="disc"><i style="background:#2563eb">i</i>About &amp; Disclaimer<span ></span></button></div><p class="insth hide"></p>
 <div class="card" id="favc"><div class="hd">Saved locations</div><div id="favs"></div></div>
 <details class="card"><summary><b>All legal pages</b></summary><div id="links"></div></details>
-<div id="comm" class="card hide"><b>My profile</b><p id="cid"></p><p id="ban" class="hide"></p><input id="cn" placeholder="Name" style="width:100%;margin:4px 0"><input id="ch" placeholder="Username" style="width:100%;margin:4px 0"><input id="ct" placeholder="Town (optional)" style="width:100%;margin:4px 0"><button type="button" id="csave">Save profile</button><p><small>Signed-in users can see your name, username, town and ID.</small></p><b>Friends</b><input id="fq" placeholder="Username or ID number" style="width:100%;margin:4px 0"><button type="button" id="fadd">Add friend</button><div id="fl"></div><div id="adm" class="hide"><b>Admin</b><p>Total users: <span id="total"></span></p><input id="bt" placeholder="Announcement (empty to remove)" style="width:100%;margin:4px 0"><button type="button" id="bs">Post banner</button></div><p id="cmsg"></p></div>
+<div id="comm" class="card hide"><b>My profile</b><p id="cid"></p><p id="ban" class="hide"></p><input id="cn" placeholder="Name" style="width:100%;margin:4px 0"><input id="ch" placeholder="Username" style="width:100%;margin:4px 0"><input id="ct" placeholder="Town (optional)" style="width:100%;margin:4px 0"><button type="button" id="csave">Save profile</button><p><small>Signed-in users can see your name, username, town and ID.</small></p><div id="adm" class="hide"><b>Admin</b><p>Total users: <span id="total"></span></p><input id="bt" placeholder="Announcement (empty to remove)" style="width:100%;margin:4px 0"><button type="button" id="bs">Post banner</button></div><p id="cmsg2"></p></div>
 <button id="out">Log Out</button><button type="button" id="del">Delete my account and data</button>
 <p style="text-align:center"><small>Deodar Forecasting<br>Data: <a href="https://open-meteo.com/">Open-Meteo</a>, radar: <a href="https://www.rainviewer.com/">RainViewer</a>, map © OpenStreetMap.</small></p></div>
 </section>
 <section id="doc" class="card hide"><button id="back">← Back</button><div id="legal"></div></section>
-</main><nav class="hide"><button data-go="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Home</button><button data-go="map"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg>Radar</button><button data-go="forecast" data-tab="today"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Hourly</button><button data-go="forecast" data-tab="days"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Daily</button><button data-go="more"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>More</button></nav>
+<div data-pg="chat" class="hide"><div class="card" id="cout">Sign in to use Chat.</div><div id="cin" class="hide"><div class="card"><b id="dev">Chat</b></div><div class="card"><details><summary>➕ Add Friends</summary><input id="fq" placeholder="Username or ID number" style="width:100%;margin:4px 0"><button type="button" id="fadd">Add friend</button><div id="fl"></div></details></div><div class="card"><b>Group chat</b><div id="msgs" style="max-height:40vh;overflow:auto"></div><input id="mtext" placeholder="Message everyone" maxlength="500" style="width:100%;margin:4px 0"><button type="button" id="msend">Send</button></div><div class="card"><b>New post or reel (15s)</b><input id="ptext" placeholder="Say something" maxlength="500" style="width:100%;margin:4px 0"><input id="pfile" type="file" accept="image/*,video/*"><button type="button" id="psend">Post</button></div><p id="cmsg"></p><div id="feed"></div></div></div>
+</main><nav class="hide"><button data-go="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Home</button><button data-go="map"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg>Radar</button><button data-go="forecast" data-tab="today"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Hourly</button><button data-go="forecast" data-tab="days"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Daily</button><button data-go="chat"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Chat</button><button data-go="more"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>More</button></nav>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 // Firebase web settings (these are meant to be public).
@@ -333,7 +334,7 @@ const $=i=>document.getElementById(i);
 while(!P.getApps().length)await new Promise(r=>setTimeout(r,500));
 const app=P.getApps()[0],au=A.getAuth(app),db=S.getFirestore(app),D=(...p)=>S.doc(db,...p);
 let uid,me;
-const msg=t=>$('cmsg').textContent=t;
+const msg=t=>{$('cmsg').textContent=t;$('cmsg2').textContent=t};
 const fail=e=>msg(e.code==='permission-denied'?'Not allowed. Check that the Firestore rules are published.':'Did not work: '+(e.code||e.message));
 A.onAuthStateChanged(au,async u=>{
   if(!u||!u.emailVerified)return;uid=u.uid;
@@ -345,7 +346,7 @@ A.onAuthStateChanged(au,async u=>{
       t.set(D('usernames','user'+n),{uid});
       t.set(D('users',uid),{no:n,handle:'user'+n,name:'User '+n,town:'',joined:S.serverTimestamp()});
     });
-    await show();
+    await show();chat();
   }catch(e){fail(e)}
 });
 async function show(){
@@ -362,6 +363,84 @@ async function show(){
   }
   await friends();
 }
+// Fill these two in after creating a free Cloudinary account
+const CLOUD='',PRESET='';
+let started2=false;
+const el=(tag,text,click)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(click){e.type='button';e.onclick=()=>Promise.resolve(click(e)).catch(fail)}return e};
+const C=(...p)=>S.collection(db,...p),now=()=>S.serverTimestamp();
+const people={};
+async function who(id){if(!people[id]){const d=await S.getDoc(D('users',id));people[id]=d.exists()?d.data():{name:'Deleted user',no:0}}return people[id]}
+const tag=p=>p.no===1?'User 1 / Developer ✔':p.name+' #'+p.no;
+const own=id=>id===uid||me.no===1;
+const report=path=>el('button','Report',async b=>{await S.setDoc(D('reports',uid+'_'+path.split('/').pop()),{by:uid,path,at:now()});b.textContent='Reported'});
+const remove=(ref,after)=>el('button','Delete',async()=>{if(confirm('Delete this?')){await S.deleteDoc(ref);after&&after()}});
+function chat(){
+  if(started2)return;started2=true;
+  $('cin').classList.remove('hide');$('cout').classList.add('hide');
+  S.getDocs(S.query(C('users'),S.where('no','==',1))).then(r=>{if(r.docs[0])$('dev').textContent='User 1 / Developer ✔'}).catch(fail);
+  S.onSnapshot(S.query(C('chat'),S.orderBy('at','desc'),S.limit(50)),async r=>{
+    const rows=await Promise.all(r.docs.map(async d=>{
+      const m=d.data(),p=el('p');
+      p.append(el('b',tag(await who(m.by))+': '),m.text+' ',own(m.by)?remove(d.ref):report('chat/'+d.id));return p;
+    }));
+    $('msgs').replaceChildren(...rows.reverse());$('msgs').scrollTop=1e9;
+  },fail);
+  feed().catch(fail);
+}
+async function feed(){
+  const r=await S.getDocs(S.query(C('posts'),S.orderBy('at','desc'),S.limit(20)));
+  const f=await S.getDocs(C('users',uid,'following')),mine=new Set(f.docs.map(d=>d.id));
+  $('feed').replaceChildren(...await Promise.all(r.docs.map(d=>card(d,mine))));
+}
+async function card(d,mine){
+  const x=d.data(),box=el('div');box.className='card';
+  box.append(el('b',tag(await who(x.by))),el('p',x.text));
+  if(x.url){const v=el(x.type==='video'?'video':'img');v.src=x.url;v.style.width='100%';if(x.type==='video'){v.controls=true;v.playsInline=true}box.append(v)}
+  const likes=C('posts',d.id,'likes'),mylike=D('posts',d.id,'likes',uid),coms=C('posts',d.id,'comments'),list=el('div');
+  let liked=(await S.getDoc(mylike)).exists(),n=(await S.getCountFromServer(likes)).data().count;
+  const lb=el('button','',async()=>{liked?await S.deleteDoc(mylike):await S.setDoc(mylike,{at:now()});liked=!liked;n+=liked?1:-1;draw()});
+  const draw=()=>lb.textContent=(liked?'❤️ ':'🤍 ')+n;draw();
+  const load=async()=>{
+    const r=await S.getDocs(S.query(coms,S.orderBy('at'),S.limit(30)));
+    const rows=await Promise.all(r.docs.map(async c=>{const m=c.data(),p=el('p');p.append(el('b',tag(await who(m.by))+': '),m.text+' ',own(m.by)?remove(c.ref,load):report('posts/'+d.id+'/comments/'+c.id));return p}));
+    const i=el('input');i.placeholder='Write a comment';i.maxLength=300;
+    list.replaceChildren(...rows,i,el('button','Send',async()=>{if(!i.value.trim())return;await S.addDoc(coms,{by:uid,text:i.value.trim(),at:now()});await load()}));
+  };
+  const bar=el('div');
+  bar.append(lb,el('button','💬 Comment',load),el('button','↗ Share',async b=>{
+    const t=x.text+' '+(x.url||location.href);
+    if(navigator.share)await navigator.share({text:t}).catch(()=>{});else{await navigator.clipboard.writeText(t);b.textContent='Copied'}
+  }));
+  if(x.by!==uid){
+    const ref=D('users',uid,'following',x.by),fb=el('button',mine.has(x.by)?'Following ✓':'Follow',async()=>{
+      mine.has(x.by)?(await S.deleteDoc(ref),mine.delete(x.by)):(await S.setDoc(ref,{at:now()}),mine.add(x.by));
+      fb.textContent=mine.has(x.by)?'Following ✓':'Follow';
+    });bar.append(fb);
+  }
+  bar.append(own(x.by)?remove(d.ref,()=>box.remove()):report('posts/'+d.id));
+  box.append(bar,list);return box;
+}
+$('msend').onclick=async()=>{const t=$('mtext').value.trim();if(!t)return;try{$('mtext').value='';await S.addDoc(C('chat'),{by:uid,text:t,at:now()})}catch(e){fail(e)}};
+const seconds=file=>new Promise((ok,no)=>{const v=document.createElement('video');v.preload='metadata';v.onloadedmetadata=()=>{URL.revokeObjectURL(v.src);ok(v.duration)};v.onerror=()=>no(new Error('could not read the video'));v.src=URL.createObjectURL(file)});
+$('psend').onclick=async()=>{
+  const text=$('ptext').value.trim(),file=$('pfile').files[0];if(!text&&!file)return;
+  $('psend').disabled=true;
+  try{
+    let url='',type='text';
+    if(file){
+      if(!CLOUD)throw new Error('photo and reel uploads are not set up yet');
+      type=file.type.startsWith('video')?'video':'image';
+      if(type==='video'&&!(await seconds(file)<=15.5))throw new Error('reels can be 15 seconds at most');
+      if(file.size>(type==='video'?20e6:10e6))throw new Error('that file is too big');
+      const body=new FormData();body.append('file',file);body.append('upload_preset',PRESET);
+      const res=await(await fetch(`https://api.cloudinary.com/v1_1/${CLOUD}/${type}/upload`,{method:'POST',body})).json();
+      if(!res.secure_url)throw new Error('upload failed');url=res.secure_url;
+    }
+    await S.addDoc(C('posts'),{by:uid,text,url,type,at:now()});
+    $('ptext').value='';$('pfile').value='';await feed();
+  }catch(e){fail(e)}
+  $('psend').disabled=false;
+};
 $('csave').onclick=async()=>{
   const h=$('ch').value.trim().toLowerCase(),name=$('cn').value.trim(),town=$('ct').value.trim();
   if(!/^[a-z0-9_]{3,20}$/.test(h))return msg('Username: 3 to 20 letters, numbers or _');
