@@ -97,6 +97,16 @@ body.more button.set{color:#0b1b46;border-color:#e8eef9}.set i{color:#fff}.set s
 #out{width:100%;background:#ffe3e3;color:#c81e1e;font-weight:600;min-height:52px;border-radius:18px}#del{background:none;color:#6b7690;text-decoration:underline;width:100%}
 body.more #favs button{background:#e6f0ff;color:#0b1b46}
 body.auth.dark,body.more.dark{background:#05070c;color:#eef4ff}body.dark .card,body.dark #mini{background:#121a2b!important;border-color:#24304a}body.dark button.set,body.dark.auth .sub,body.dark .legal{color:#eef4ff!important}body.dark.more nav{background:#05070c!important}
+[data-pg=chat]{position:fixed;inset:0 0 66px 0;overflow:auto;z-index:500;background:#fff;color:#111;padding:env(safe-area-inset-top,0) 12px 0;text-align:left}
+[data-pg=chat] h2{margin:10px 0 0}[data-pg=chat] .card{background:#f3f4f6;color:#111;margin:10px 0}
+[data-pg=chat] input{width:100%;box-sizing:border-box;padding:11px 14px;border:1px solid #ddd;border-radius:22px;background:#f6f7f9;color:#111;margin:4px 0}
+[data-pg=chat] button{background:#eef0f4;color:#111;border:0;border-radius:18px;padding:7px 12px;margin:2px}
+[data-pg=chat] .tabs{display:flex;border-bottom:1px solid #eee}[data-pg=chat] .tabs button{flex:1;background:none;border-radius:0;color:#777}[data-pg=chat] .tabs .sel{color:#111;font-weight:700;border-bottom:3px solid #111}
+.pin{background:#eef4ff;border-radius:12px;padding:10px;margin:10px 0;font-size:.85rem}
+.msg{display:flex;gap:10px;margin:12px 0}.av{width:40px;height:40px;flex:none;border-radius:50%;object-fit:cover;background:linear-gradient(45deg,#f6a13c,#d6249f,#5b51d8);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.bub{background:#f1f2f4;border-radius:16px;padding:8px 12px;margin:3px 0;word-break:break-word}.msg small{color:#888}.msg button{font-size:.7rem}
+.bar{position:sticky;bottom:0;display:flex;gap:6px;background:#fff;padding:8px 0}.bar input{flex:1}
+nav #plus{background:linear-gradient(45deg,#f6a13c,#d6249f,#5b51d8);color:#fff;border-radius:50%;width:48px;height:48px;font-size:1.6rem;align-self:center}
 </style></head><body><main>
 <section id="login" class="card"><div class="top"><button type="button" class="link" data-p="contact">Help</button></div>
 <img src="icon-192.png" width="84" height="84" alt="Deodar Forecasting logo" style="border-radius:20px"><h2 class="brand">Deodar <b>Forecasting</b></h2><p class="sub">Weather for Jammu &amp; Kashmir.</p>
@@ -135,8 +145,8 @@ body.auth.dark,body.more.dark{background:#05070c;color:#eef4ff}body.dark .card,b
 <p style="text-align:center"><small>Deodar Forecasting<br>Data: <a href="https://open-meteo.com/">Open-Meteo</a>, radar: <a href="https://www.rainviewer.com/">RainViewer</a>, map © OpenStreetMap.</small></p></div>
 </section>
 <section id="doc" class="card hide"><button id="back">← Back</button><div id="legal"></div></section>
-<div data-pg="chat" class="hide"><div class="card" id="cout">Sign in to use Chat.</div><div id="cin" class="hide"><div class="card"><b id="dev">Chat</b></div><div class="card"><details><summary>➕ Add Friends</summary><input id="fq" placeholder="Username or ID number" style="width:100%;margin:4px 0"><button type="button" id="fadd">Add friend</button><div id="fl"></div></details></div><div class="card"><b>Group chat</b><div id="msgs" style="max-height:40vh;overflow:auto"></div><input id="mtext" placeholder="Message everyone" maxlength="500" style="width:100%;margin:4px 0"><button type="button" id="msend">Send</button></div><div class="card"><b>New post or reel (15s)</b><input id="ptext" placeholder="Say something" maxlength="500" style="width:100%;margin:4px 0"><input id="pfile" type="file" accept="image/*,video/*"><button type="button" id="psend">Post</button></div><p id="cmsg"></p><div id="feed"></div></div></div>
-</main><nav class="hide"><button data-go="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Home</button><button data-go="map"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg>Radar</button><button data-go="forecast" data-tab="today"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Hourly</button><button data-go="forecast" data-tab="days"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Daily</button><button data-go="chat"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Chat</button><button data-go="more"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>More</button></nav>
+<div data-pg="chat" class="hide"><div class="card" id="cout">Sign in to use Chat.</div><div id="cin" class="hide"><header><h2>🌎 World Chat</h2><small id="dev"></small><div class="tabs"><button type="button" data-c="wtab" class="sel">World Chat</button><button type="button" data-c="ptab">Feed</button><button type="button" data-c="ftab">Friends</button></div></header><p id="cmsg2"></p><section id="wtab"><div class="pin">📌 Be kind. Never share your phone number or address.</div><div id="msgs"></div><div class="bar"><input id="mtext" placeholder="Message World Chat…" maxlength="500"><button type="button" id="msend">➤</button></div></section><section id="ptab" class="hide"><div class="card"><input id="ptext" placeholder="Say something" maxlength="500"><input id="pfile" type="file" accept="image/*,video/*"><button type="button" id="psend">Post</button><small> Reels: 15s max</small></div><div id="feed"></div></section><section id="ftab" class="hide"><div class="card"><b>My profile photo</b><br><small>Everyone signed in can see it.</small><input id="me" type="file" accept="image/*"></div><div class="card"><input id="fq" placeholder="Username or ID number" maxlength="40"><button type="button" id="fadd">Add friend</button><div id="fl"></div></div></section></div></div>
+</main><nav class="hide"><button data-go="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Home</button><button data-go="map"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg>Radar</button><button data-go="forecast" data-tab="today"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Hourly</button><button type="button" id="plus" aria-label="New post">+</button><button data-go="forecast" data-tab="days"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Daily</button><button data-go="chat"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Chat</button><button data-go="more"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>More</button></nav>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 // Firebase web settings (these are meant to be public).
@@ -374,16 +384,24 @@ const tag=p=>p.no===1?'User 1 / Developer ✔':p.name+' #'+p.no;
 const own=id=>id===uid||me.no===1;
 const report=path=>el('button','Report',async b=>{await S.setDoc(D('reports',uid+'_'+path.split('/').pop()),{by:uid,path,at:now()});b.textContent='Reported'});
 const remove=(ref,after)=>el('button','Delete',async()=>{if(confirm('Delete this?')){await S.deleteDoc(ref);after&&after()}});
+const av=p=>{if(String(p.photo||'').startsWith('https://res.cloudinary.com/')){const m=el('img');m.className='av';m.src=p.photo.replace('/upload/','/upload/c_fill,w_100,h_100/');return m}const d=el('div',(p.name||'?')[0].toUpperCase());d.className='av';return d};
+const sub=c=>{for(const t of ['wtab','ptab','ftab'])$(t).classList.toggle('hide',t!==c);document.querySelectorAll('[data-c]').forEach(b=>b.className=b.dataset.c===c?'sel':'')};
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>sub(b.dataset.c));
+$('plus').onclick=()=>{document.querySelector('nav [data-go=chat]').click();if(started2){sub('ptab');$('ptext').focus()}};
+async function upload(file,type){const body=new FormData();body.append('file',file);body.append('upload_preset',PRESET);
+  const r=await(await fetch(`https://api.cloudinary.com/v1_1/${CLOUD}/${type}/upload`,{method:'POST',body})).json();if(!r.secure_url)throw new Error(r.error?.message||'upload failed');return r.secure_url}
+$('me').onchange=async()=>{const f=$('me').files[0];if(!f)return;try{if(f.size>10e6)throw new Error('that photo is too big');msg('Uploading…');await S.updateDoc(D('users',uid),{photo:await upload(f,'image')});delete people[uid];msg('Photo saved.')}catch(e){fail(e)}};
 function chat(){
   if(started2)return;started2=true;
   $('cin').classList.remove('hide');$('cout').classList.add('hide');
   S.getDocs(S.query(C('users'),S.where('no','==',1))).then(r=>{if(r.docs[0])$('dev').textContent='User 1 / Developer ✔'}).catch(fail);
   S.onSnapshot(S.query(C('chat'),S.orderBy('at','desc'),S.limit(50)),async r=>{
     const rows=await Promise.all(r.docs.map(async d=>{
-      const m=d.data(),p=el('p');
-      p.append(el('b',tag(await who(m.by))+': '),m.text+' ',own(m.by)?remove(d.ref):report('chat/'+d.id));return p;
+      const m=d.data(),u=await who(m.by),row=el('div'),body=el('div'),text=el('div',m.text);row.className='msg';text.className='bub';
+      const t=m.at?m.at.toDate().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}):'';
+      body.append(el('b',tag(u)),el('small','  '+t),text,own(m.by)?remove(d.ref):report('chat/'+d.id));row.append(av(u),body);return row;
     }));
-    $('msgs').replaceChildren(...rows.reverse());$('msgs').scrollTop=1e9;
+    $('msgs').replaceChildren(...rows.reverse());if(!$('wtab').classList.contains('hide'))document.querySelector('[data-pg=chat]').scrollTop=1e9;
   },fail);
   feed().catch(fail);
 }
@@ -432,9 +450,7 @@ $('psend').onclick=async()=>{
       type=file.type.startsWith('video')?'video':'image';
       if(type==='video'&&!(await seconds(file)<=15.5))throw new Error('reels can be 15 seconds at most');
       if(file.size>(type==='video'?20e6:10e6))throw new Error('that file is too big');
-      const body=new FormData();body.append('file',file);body.append('upload_preset',PRESET);
-      const res=await(await fetch(`https://api.cloudinary.com/v1_1/${CLOUD}/${type}/upload`,{method:'POST',body})).json();
-      if(!res.secure_url)throw new Error('upload failed');url=res.secure_url;
+      url=await upload(file,type);
     }
     await S.addDoc(C('posts'),{by:uid,text,url,type,at:now()});
     $('ptext').value='';$('pfile').value='';await feed();
