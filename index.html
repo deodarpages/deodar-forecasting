@@ -107,6 +107,9 @@ body.auth.dark,body.more.dark{background:#05070c;color:#eef4ff}body.dark .card,b
 .bub{background:#f1f2f4;border-radius:16px;padding:8px 12px;margin:3px 0;word-break:break-word}.msg small{color:#888}.msg button{font-size:.7rem}
 .bar{position:sticky;bottom:0;display:flex;gap:6px;background:#fff;padding:8px 0}.bar input{flex:1}
 nav #plus{background:linear-gradient(45deg,#f6a13c,#d6249f,#5b51d8);color:#fff;border-radius:50%;width:48px;height:48px;font-size:1.6rem;align-self:center}
+#comm input{background:#fff;color:#111;border:1px solid #c5cfe0;border-radius:12px;padding:10px}#comm button{background:#0a6cf0;color:#fff;border:0;border-radius:12px;padding:10px 16px}#cid{font-weight:700;margin-top:4px}
+.prof .badge.vipb{background:#d50000;color:#fff;font-weight:700}
+.msg.vip{background:linear-gradient(135deg,#ff1f1f,#a80000);color:#fff;border-radius:18px;padding:10px;box-shadow:0 4px 14px rgba(213,0,0,.4)}.msg.vip .bub{background:rgba(255,255,255,.16);color:#fff}.msg.vip small{color:#ffe3e3}[data-pg=chat] .msg.vip button{background:rgba(255,255,255,.22);color:#fff}
 </style></head><body><main>
 <section id="login" class="card"><div class="top"><button type="button" class="link" data-p="contact">Help</button></div>
 <img src="icon-192.png" width="84" height="84" alt="Deodar Forecasting logo" style="border-radius:20px"><h2 class="brand">Deodar <b>Forecasting</b></h2><p class="sub">Weather for Jammu &amp; Kashmir.</p>
@@ -135,8 +138,8 @@ nav #plus{background:linear-gradient(45deg,#f6a13c,#d6249f,#5b51d8);color:#fff;b
 <div id="ni"></div><div id="tl"><button id="play" aria-label="Play">▶</button><input type="range" id="sl" min="0" max="14" value="2" aria-label="Time"></div>
 <div id="chipsT"><button data-s="1">-1h</button><button data-s="2" class="on">Now</button><button data-s="3">+1h</button><button data-s="4">+2h</button></div><div id="leg"></div><div id="legt"></div><div id="hc"></div></div></div>
 <div data-pg="more" class="hide"><h1 class="pt">More</h1>
-<div class="card prof"><div id="av">G</div><div style="min-width:0"><b id="hi"></b><span class="badge">✓ Free</span><div id="cur" class="hide"></div></div></div>
-<div id="comm" class="card hide"><p id="cid"></p><p id="ban" class="hide"></p><button type="button" id="edit">✏️ Edit profile</button><div id="ebox" class="hide"><p><b>Profile photo</b><br><input id="me" type="file" accept="image/*"></p><input id="cn" placeholder="Name" maxlength="40" style="width:100%;box-sizing:border-box;margin:4px 0"><input id="ch" placeholder="Username" maxlength="20" style="width:100%;box-sizing:border-box;margin:4px 0"><input id="cbio" placeholder="Bio" maxlength="150" style="width:100%;box-sizing:border-box;margin:4px 0"><input id="cpl" placeholder="Favourite places" maxlength="100" style="width:100%;box-sizing:border-box;margin:4px 0"><input id="ct" placeholder="Town (optional)" maxlength="40" style="width:100%;box-sizing:border-box;margin:4px 0"><button type="button" id="csave">Save profile</button><p><small>Signed-in users can see your profile. Your ID never changes.</small></p></div><div id="adm" class="hide"><b>Admin (only you)</b><p>Total users: <span id="total"></span></p><input id="bt" placeholder="Announcement (empty to remove)" maxlength="200" style="width:100%;box-sizing:border-box;margin:4px 0"><button type="button" id="bs">Post banner</button></div><p id="cmsg"></p></div>
+<div class="card prof"><div id="av">G</div><div style="min-width:0"><b id="hi"></b><span class="badge">✓ Free</span><div id="cid"></div><div id="cur" class="hide"></div></div></div>
+<div id="comm" class="card hide"><p id="ban" class="hide"></p><button type="button" id="edit">✏️ Edit profile</button><div id="ebox" class="hide"><p><b>Profile photo</b><br><input id="me" type="file" accept="image/*"></p><input id="cn" placeholder="Name" maxlength="40" style="width:100%;box-sizing:border-box;margin:4px 0"><input id="ch" placeholder="Username" maxlength="20" style="width:100%;box-sizing:border-box;margin:4px 0"><input id="cbio" placeholder="Bio" maxlength="150" style="width:100%;box-sizing:border-box;margin:4px 0"><input id="cpl" placeholder="Favourite places" maxlength="100" style="width:100%;box-sizing:border-box;margin:4px 0"><input id="ct" placeholder="Town (optional)" maxlength="40" style="width:100%;box-sizing:border-box;margin:4px 0"><button type="button" id="csave">Save profile</button><p><small>Signed-in users can see your profile. Your ID never changes.</small></p></div><div id="adm" class="hide"><b>Admin (only you)</b><p>Total users: <span id="total"></span></p><input id="bt" placeholder="Announcement (empty to remove)" maxlength="200" style="width:100%;box-sizing:border-box;margin:4px 0"><button type="button" id="bs">Post banner</button></div><p id="cmsg"></p></div>
 <div class="sec">Settings</div><div class="card list"><button type="button" class="set" id="unit"><i style="background:#f97316">°</i>Temperature<span id="uv_t"></span></button><button type="button" class="set" id="wu"><i style="background:#0d9488">≋</i>Wind speed<span id="uv_w"></span></button><button type="button" class="set" id="dark"><i style="background:#7c3aed">☾</i>Dark mode<span id="uv_d"></span></button><button type="button" class="set" id="fav"><i style="background:#db2777">☆</i>Save this city<span id="uv_f"></span></button><button type="button" class="set" id="ml"><i style="background:#0891b2">⚲</i>Saved locations<span id="uv_n"></span></button><button type="button" class="set" id="wa"><i style="background:#e11d48">!</i>Weather alerts<span ></span></button></div>
 <div class="sec">General</div><div class="card list"><button type="button" class="set inst" data-x><i style="background:#16a34a">⬇</i>Install app<span ></span></button><button type="button" class="set" data-p="privacy"><i style="background:#64748b">⛨</i>Privacy &amp; Data<span ></span></button><button type="button" class="set" data-p="contact"><i style="background:#f59e0b">?</i>Help &amp; Support<span ></span></button><button type="button" class="set" data-p="disc"><i style="background:#2563eb">i</i>About &amp; Disclaimer<span ></span></button></div><p class="insth hide"></p>
 <div class="card" id="favc"><div class="hd">Saved locations</div><div id="favs"></div></div>
@@ -362,8 +365,11 @@ A.onAuthStateChanged(au,async u=>{
 async function show(){
   me=(await S.getDoc(D('users',uid))).data();
   $('comm').classList.remove('hide');
-  $('cid').textContent='ID #'+me.no+' · joined '+(me.joined?me.joined.toDate().toLocaleDateString('en-IN'):'today');
-  $('cn').value=me.name;$('ch').value=me.handle;$('ct').value=me.town;$('cbio').value=me.bio||'';$('cpl').value=me.places||'';
+  $('cid').textContent='ID #'+me.no;
+  if(me.no===1){const g=document.querySelector('.prof .badge');g.textContent='★ Premium Plus';g.classList.add('vipb')}
+  $('cn').value=me.name==='User '+me.no?'':me.name;$('ch').value=me.handle==='user'+me.no?'':me.handle;
+  if($('cn').value)$('hi').textContent=me.name;
+  if(String(me.photo||'').startsWith('https://res.cloudinary.com/')){const m=document.createElement('img');m.src=me.photo.replace('/upload/','/upload/c_fill,w_200,h_200/');m.alt='Profile photo';m.style.cssText='width:100%;height:100%;border-radius:50%';$('av').replaceChildren(m)}$('ct').value=me.town;$('cbio').value=me.bio||'';$('cpl').value=me.places||'';
   const b=await S.getDoc(D('meta','banner')),t=b.exists()?b.data().text:'';
   $('ban').textContent=t;$('ban').classList.toggle('hide',!t);
   if(me.no===1){
@@ -390,14 +396,14 @@ document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>sub(b.dataset.c))
 $('plus').onclick=()=>{document.querySelector('nav [data-go=chat]').click();if(started2){sub('ptab');$('ptext').focus()}};
 async function upload(file,type){const body=new FormData();body.append('file',file);body.append('upload_preset',PRESET);
   const r=await(await fetch(`https://api.cloudinary.com/v1_1/${CLOUD}/${type}/upload`,{method:'POST',body})).json();if(!r.secure_url)throw new Error(r.error?.message||'upload failed');return r.secure_url}
-$('me').onchange=async()=>{const f=$('me').files[0];if(!f)return;try{if(f.size>10e6)throw new Error('that photo is too big');msg('Uploading…');await S.updateDoc(D('users',uid),{photo:await upload(f,'image')});delete people[uid];msg('Photo saved.')}catch(e){fail(e)}};
+$('me').onchange=async()=>{const f=$('me').files[0];if(!f)return;try{if(f.size>10e6)throw new Error('that photo is too big');msg('Uploading…');await S.updateDoc(D('users',uid),{photo:await upload(f,'image')});delete people[uid];await show();msg('Photo saved.')}catch(e){fail(e)}};
 function chat(){
   if(started2)return;started2=true;
   $('cin').classList.remove('hide');$('cout').classList.add('hide');
   S.getDocs(S.query(C('users'),S.where('no','==',1))).then(r=>{if(r.docs[0])$('dev').textContent='User 1 / Developer ✔'}).catch(fail);
   S.onSnapshot(S.query(C('chat'),S.orderBy('at','desc'),S.limit(50)),async r=>{
     const rows=await Promise.all(r.docs.map(async d=>{
-      const m=d.data(),u=await who(m.by),row=el('div'),body=el('div'),text=el('div',m.text);row.className='msg';text.className='bub';
+      const m=d.data(),u=await who(m.by),row=el('div'),body=el('div'),text=el('div',m.text);row.className=u.no===1?'msg vip':'msg';text.className='bub';
       const t=m.at?m.at.toDate().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}):'';
       body.append(el('b',tag(u)),el('small','  '+t),text,own(m.by)?remove(d.ref):report('chat/'+d.id));row.append(av(u),body);return row;
     }));
@@ -459,7 +465,7 @@ $('psend').onclick=async()=>{
 };
 $('edit').onclick=()=>$('ebox').classList.toggle('hide');
 $('csave').onclick=async()=>{
-  const h=$('ch').value.trim().toLowerCase(),name=$('cn').value.trim(),town=$('ct').value.trim();
+  const h=$('ch').value.trim().toLowerCase()||me.handle,name=$('cn').value.trim()||me.name,town=$('ct').value.trim();
   if(!/^[a-z0-9_]{3,20}$/.test(h))return msg('Username: 3 to 20 letters, numbers or _');
   if(!name)return msg('Enter a name.');
   try{
