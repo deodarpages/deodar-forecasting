@@ -130,6 +130,7 @@ body.auth.dark,body.more.dark{background:#05070c;color:#eef4ff}body.dark .card,b
 <div class="sec">General</div><div class="card list"><button type="button" class="set inst" data-x><i style="background:#16a34a">⬇</i>Install app<span ></span></button><button type="button" class="set" data-p="privacy"><i style="background:#64748b">⛨</i>Privacy &amp; Data<span ></span></button><button type="button" class="set" data-p="contact"><i style="background:#f59e0b">?</i>Help &amp; Support<span ></span></button><button type="button" class="set" data-p="disc"><i style="background:#2563eb">i</i>About &amp; Disclaimer<span ></span></button></div><p class="insth hide"></p>
 <div class="card" id="favc"><div class="hd">Saved locations</div><div id="favs"></div></div>
 <details class="card"><summary><b>All legal pages</b></summary><div id="links"></div></details>
+<div id="comm" class="card hide"><b>My profile</b><p id="cid"></p><p id="ban" class="hide"></p><input id="cn" placeholder="Name" style="width:100%;margin:4px 0"><input id="ch" placeholder="Username" style="width:100%;margin:4px 0"><input id="ct" placeholder="Town (optional)" style="width:100%;margin:4px 0"><button type="button" id="csave">Save profile</button><p><small>Signed-in users can see your name, username, town and ID.</small></p><b>Friends</b><input id="fq" placeholder="Username or ID number" style="width:100%;margin:4px 0"><button type="button" id="fadd">Add friend</button><div id="fl"></div><div id="adm" class="hide"><b>Admin</b><p>Total users: <span id="total"></span></p><input id="bt" placeholder="Announcement (empty to remove)" style="width:100%;margin:4px 0"><button type="button" id="bs">Post banner</button></div><p id="cmsg"></p></div>
 <button id="out">Log Out</button><button type="button" id="del">Delete my account and data</button>
 <p style="text-align:center"><small>Deodar Forecasting<br>Data: <a href="https://open-meteo.com/">Open-Meteo</a>, radar: <a href="https://www.rainviewer.com/">RainViewer</a>, map © OpenStreetMap.</small></p></div>
 </section>
@@ -325,4 +326,95 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;hint('')});
 addEventListener('appinstalled',()=>{gone();hint('App installed. Find it on your home screen.')});
 insts.forEach(b=>b.onclick=async()=>{if(ask){const a=ask;ask=null;a.prompt()}else hint(/iphone|ipad/i.test(navigator.userAgent)?'In Safari, tap Share, then Add to Home Screen.':'In Chrome, tap the ⋮ menu, then Add to Home screen or Install app.')});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script><script type="module">
+const V='https://www.gstatic.com/firebasejs/10.12.2/';
+const [P,A,S]=await Promise.all(['app','auth','firestore'].map(n=>import(V+'firebase-'+n+'.js')));
+const $=i=>document.getElementById(i);
+while(!P.getApps().length)await new Promise(r=>setTimeout(r,500));
+const app=P.getApps()[0],au=A.getAuth(app),db=S.getFirestore(app),D=(...p)=>S.doc(db,...p);
+let uid,me;
+const msg=t=>$('cmsg').textContent=t;
+const fail=e=>msg(e.code==='permission-denied'?'Not allowed. Check that the Firestore rules are published.':'Did not work: '+(e.code||e.message));
+A.onAuthStateChanged(au,async u=>{
+  if(!u||!u.emailVerified)return;uid=u.uid;
+  try{
+    await S.runTransaction(db,async t=>{
+      if((await t.get(D('users',uid))).exists())return;
+      const c=await t.get(D('meta','count')),n=c.exists()?c.data().n+1:1;
+      t.set(D('meta','count'),{n});
+      t.set(D('usernames','user'+n),{uid});
+      t.set(D('users',uid),{no:n,handle:'user'+n,name:'User '+n,town:'',joined:S.serverTimestamp()});
+    });
+    await show();
+  }catch(e){fail(e)}
+});
+async function show(){
+  me=(await S.getDoc(D('users',uid))).data();
+  $('comm').classList.remove('hide');
+  $('cid').textContent='ID #'+me.no+' · joined '+(me.joined?me.joined.toDate().toLocaleDateString('en-IN'):'today');
+  $('cn').value=me.name;$('ch').value=me.handle;$('ct').value=me.town;
+  const b=await S.getDoc(D('meta','banner')),t=b.exists()?b.data().text:'';
+  $('ban').textContent=t;$('ban').classList.toggle('hide',!t);
+  if(me.no===1){
+    $('adm').classList.remove('hide');
+    $('total').textContent=(await S.getCountFromServer(S.collection(db,'users'))).data().count;
+    $('bt').value=t;
+  }
+  await friends();
+}
+$('csave').onclick=async()=>{
+  const h=$('ch').value.trim().toLowerCase(),name=$('cn').value.trim(),town=$('ct').value.trim();
+  if(!/^[a-z0-9_]{3,20}$/.test(h))return msg('Username: 3 to 20 letters, numbers or _');
+  if(!name)return msg('Enter a name.');
+  try{
+    await S.runTransaction(db,async t=>{
+      if(h!==me.handle){
+        if((await t.get(D('usernames',h))).exists())throw new Error('that username is taken');
+        t.set(D('usernames',h),{uid});t.delete(D('usernames',me.handle));
+      }
+      t.update(D('users',uid),{name,town,handle:h});
+    });
+    await show();msg('Saved.');
+  }catch(e){fail(e)}
+};
+$('fadd').onclick=async()=>{
+  const q=$('fq').value.trim().toLowerCase().replace(/^[@#]/,'');if(!q)return;
+  try{
+    let id;
+    if(/^\d+$/.test(q)){
+      const r=await S.getDocs(S.query(S.collection(db,'users'),S.where('no','==',Number(q))));
+      id=r.docs[0]?.id;
+    }else{
+      const r=await S.getDoc(D('usernames',q));id=r.exists()?r.data().uid:null;
+    }
+    if(!id)return msg('No one found.');
+    if(id===uid)return msg('That is you.');
+    await S.setDoc(D('users',uid,'friends',id),{at:S.serverTimestamp()});
+    await friends();msg('Friend added.');
+  }catch(e){fail(e)}
+};
+async function friends(){
+  const r=await S.getDocs(S.collection(db,'users',uid,'friends'));
+  const all=await Promise.all(r.docs.map(d=>S.getDoc(D('users',d.id))));
+  $('fl').replaceChildren(...all.filter(d=>d.exists()).map(d=>{
+    const x=d.data(),p=document.createElement('p');
+    p.textContent=x.name+' @'+x.handle+' #'+x.no+(x.town?' · '+x.town:'');return p;
+  }));
+}
+$('bs').onclick=async()=>{
+  try{await S.setDoc(D('meta','banner'),{text:$('bt').value.trim().slice(0,200)});await show();msg('Banner updated.')}catch(e){fail(e)}
+};
+$('del').addEventListener('click',e=>{
+  if(!uid||!me)return;
+  e.stopImmediatePropagation();
+  if(!confirm('Delete your account and saved data?'))return;
+  (async()=>{
+    try{
+      const f=await S.getDocs(S.collection(db,'users',uid,'friends')),w=S.writeBatch(db);
+      f.docs.forEach(d=>w.delete(d.ref));
+      w.delete(D('usernames',me.handle));w.delete(D('users',uid));await w.commit();
+      await A.deleteUser(au.currentUser);localStorage.clear();location.reload();
+    }catch(e){fail(e)}
+  })();
+},true);
 </script></body></html>
