@@ -44,6 +44,23 @@ nav svg,.in svg,#eye svg{width:20px;height:20px;fill:none;stroke:currentColor;st
 button.loading{pointer-events:none;opacity:.8}button.loading:after{content:"";display:inline-block;width:14px;height:14px;margin-left:8px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:turn .7s linear infinite;vertical-align:-2px}
 summary{cursor:pointer;padding:4px 0}#links button{display:block;width:100%;text-align:left;background:none;padding:9px 0;border-radius:0;border-bottom:1px solid rgba(255,255,255,.15)}
 .mk{display:flex;align-items:center;gap:3px}.mk .wi{width:16px;height:16px;color:#234}
+
+[data-pg=map]{position:fixed;inset:0 0 66px 0;z-index:500;background:#16202f;color:#fff}[data-pg=map] #map{height:100%;border-radius:0;background:#16202f}
+.dk{filter:invert(1) hue-rotate(185deg) brightness(.85) saturate(.5)}
+body.radar nav{background:#0f1826!important}body.radar nav button{background:none}body.radar nav button:not(.off){color:#3b9bff}nav button{padding:6px 2px;font-size:.75rem}
+.ov{position:absolute;z-index:800}.gl{background:rgba(18,28,46,.86)!important;border:1px solid rgba(255,255,255,.14);border-radius:16px;backdrop-filter:blur(12px)}
+.ov svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#rh{top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}#rh>*{pointer-events:auto}#rh button{width:44px;height:44px;padding:0;display:grid;place-items:center}#rh div{text-align:center;text-shadow:0 1px 4px #000;max-width:55%}#rh b{font-size:1.25rem}
+#tabs{top:68px;left:50%;transform:translateX(-50%);display:flex;padding:4px;border-radius:30px;white-space:nowrap}#tabs button{background:none;border-radius:30px;padding:7px 16px}#tabs button.on{background:#fff;color:#111}
+#side{right:10px;top:150px;display:flex;flex-direction:column;gap:8px}#side button{width:44px;height:44px;border-radius:50%;padding:0;display:grid;place-items:center;font-size:1.4rem}
+#chips{left:10px;top:122px;display:flex;flex-direction:column;gap:6px;font-size:.78rem}#chips div{padding:6px 10px;max-width:190px}
+#sheet{left:0;right:0;bottom:0;padding:10px 12px;border-radius:22px 22px 0 0}
+#tl{display:flex;gap:10px;align-items:center}#play{width:40px;height:40px;border-radius:50%;background:#fff;color:#1473e6;padding:0;flex:none}#sl{flex:1;padding:0;accent-color:#1e88ff;background:none}
+#leg{height:8px;border-radius:8px;margin-top:6px}#legt{display:flex;justify-content:space-between;font-size:.72rem;color:#c5d2ea}
+#hc{display:flex;gap:8px;overflow-x:auto;margin-top:6px}#hc div{min-width:96px;padding:6px 10px;border-radius:14px;background:rgba(255,255,255,.07);font-size:.75rem}#hc b{font-size:1.25rem}
+.me{width:22px!important;height:22px!important;margin:-11px 0 0 -11px!important;border-radius:50%;background:#1e88ff;border:4px solid #fff;box-shadow:0 0 0 10px rgba(255,255,255,.18)}
+.mk{background:none;color:#fff;text-shadow:0 1px 3px #000;font-size:12px}.mk .wi{color:#fff}
+@media(max-height:700px){#hc{display:none}}
 </style></head><body><main>
 <section id="login" class="card"><svg width="76" height="76" viewBox="0 0 64 64" aria-label="Deodar Forecasting logo"><circle cx="44" cy="18" r="10" fill="#ffc34d"/><path d="M26 8l11 15h-6l11 14h-7l12 15H5l12-15h-7l11-14h-6z" fill="#fff"/><rect x="23" y="52" width="6" height="8" fill="#fff"/></svg><h2 style="margin:6px 0">Deodar Forecasting</h2><p id="wel">Welcome back</p>
 <div id="extra"><button id="gg" class="white"><b style="color:#4285f4">G</b> Continue with Google</button><button id="ap" class="black">Continue with Apple</button><button id="pt">Continue with phone (OTP)</button>
@@ -60,7 +77,14 @@ summary{cursor:pointer;padding:4px 0}#links button{display:block;width:100%;text
 <div data-pg="home"><form id="sf" class="row"><input id="q" placeholder="Search city or village"><button>🔍</button><button type="button" id="gps">📍</button></form><div id="res"></div>
 <div id="msg" class="low"></div><div id="now">Loading…</div></div>
 <div data-pg="forecast" class="hide"><div class="row"><button data-t="today">Today</button><button data-t="days" class="off">7 days</button><button data-t="month" class="off">1 month</button></div><div id="view" class="card"></div></div>
-<div data-pg="map" class="hide"><div class="card"><div class="row"><button id="radar">Rain radar: off</button></div><small id="rt">Zoom in for more towns, or tap any spot.</small><div id="map"></div></div></div>
+<div data-pg="map" class="hide"><div id="map"></div>
+<div id="rh" class="ov"><button id="menu" class="gl" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div><b id="rn">Kishtwar</b><br><small>Jammu &amp; Kashmir</small></div><span class="row" style="flex-wrap:nowrap"><button id="rs" class="gl" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg></button><button id="bell" class="gl" aria-label="Alerts"><svg viewBox="0 0 24 24"><path d="M6 16V10a6 6 0 0112 0v6l2 2H4zM10 21h4"/></svg></button></span></div>
+<div id="tabs" class="ov gl"><button data-l="rain" class="on">Rain</button><button data-l="temp">Temp</button><button data-l="wind">Wind</button><button data-l="cloud">Cloud</button></div>
+<div id="chips" class="ov"><div class="gl" id="cw1">Wind —</div><div class="gl" id="cw2">Alerts —</div></div>
+<div id="side" class="ov"><button id="loc" class="gl" aria-label="My location"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button><button id="zi" class="gl">+</button><button id="zo" class="gl">−</button><button id="radar" class="gl" aria-label="Live radar layer"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg></button></div>
+<div id="sheet" class="ov gl"><div class="row" style="justify-content:space-between"><b id="tm">Loading map…</b><small id="rt">Forecast model, not radar</small></div>
+<div id="tl"><button id="play" aria-label="Play">▶</button><input type="range" id="sl" min="0" max="14" value="2" aria-label="Time"></div>
+<div id="leg"></div><div id="legt"></div><div id="hc"></div></div></div>
 <div data-pg="more" class="hide">
 <div class="card"><b id="hi"></b><div class="row"><button id="unit">°C / °F</button><button id="dark">Dark mode</button><button id="fav">☆ Save this city</button></div><h4>Favourite cities</h4><div id="favs"></div></div>
 <div class="card"><h4>Account</h4><div class="row"><button id="out">Sign out</button><button id="del" class="off">Delete my account and data</button></div></div>
@@ -68,7 +92,7 @@ summary{cursor:pointer;padding:4px 0}#links button{display:block;width:100%;text
 <p><small>Data: <a href="https://open-meteo.com/">Open-Meteo</a>, radar: <a href="https://www.rainviewer.com/">RainViewer</a>, map © OpenStreetMap.</small></p></div>
 </section>
 <section id="doc" class="card hide"><button id="back">← Back</button><div id="legal"></div></section>
-</main><nav class="hide"><button data-go="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Home</button><button data-go="forecast"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Forecast</button><button data-go="map"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Map</button><button data-go="more"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>More</button></nav>
+</main><nav class="hide"><button data-go="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Home</button><button data-go="map"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg>Radar</button><button data-go="forecast" data-tab="today"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Hourly</button><button data-go="forecast" data-tab="days"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Daily</button><button data-go="more"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Settings</button></nav>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 // Paste your Firebase web config here to switch on accounts.
@@ -97,7 +121,7 @@ async function load(p){place=p;const id=++seq;F=M=null;air='';sel=0;$('msg').tex
 const ll=`latitude=${p.a}&longitude=${p.o}&${TZ}`;
 const v='temperature_2m,apparent_temperature,relative_humidity_2m,dew_point_2m,precipitation,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m,visibility,uv_index,is_day';
 try{const f=await get(`https://api.open-meteo.com/v1/forecast?${ll}&forecast_days=16&current=${v}&hourly=${v},precipitation_probability,snowfall&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,snowfall_sum,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,uv_index_max,sunrise,sunset`);
-if(id!==seq)return;F=f;now();view();}catch(e){if(id===seq)$('now').textContent='Could not load weather. Check your internet and try again.';return}
+if(id!==seq)return;F=f;now();view();rx();}catch(e){if(id===seq)$('now').textContent='Could not load weather. Check your internet and try again.';return}
 get(`https://air-quality-api.open-meteo.com/v1/air-quality?${ll}&current=us_aqi,pm2_5,pm10,ozone,nitrogen_dioxide`).then(a=>{if(id!==seq)return;const c=a.current,q=c.us_aqi,l=q==null?'':q<=50?'Good':q<=100?'Moderate':q<=150?'Unhealthy for sensitive people':q<=200?'Unhealthy':'Very unhealthy';
 $('air').innerHTML=air=cell('Air quality (US AQI)',n(q)+' '+l)+cell('PM2.5',n(c.pm2_5,' µg/m³'))+cell('PM10',n(c.pm10,' µg/m³'))+cell('Ozone',n(c.ozone,' µg/m³'))+cell('NO₂',n(c.nitrogen_dioxide,' µg/m³'))}).catch(()=>{});
 get(`https://ensemble-api.open-meteo.com/v1/ensemble?${ll}&models=gfs05&forecast_days=35&daily=temperature_2m_max,temperature_2m_min,precipitation_sum`).then(e=>{if(id!==seq)return;M=e.daily;view()}).catch(()=>{if(id===seq){M=false;view()}})}
@@ -126,12 +150,38 @@ $('view').innerHTML=h}
 $('view').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;sel=+b.dataset.i;tab='days';tabs();view();$('dd').scrollIntoView({behavior:'smooth'})};
 function tabs(){document.querySelectorAll('[data-t]').forEach(b=>b.className=b.dataset.t===tab?'':'off')}
 document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;tabs();view()});
-function go(p){if(map){map.setView([p.a,p.o],10);pin&&pin.remove();pin=L.marker([p.a,p.o]).addTo(map)}load(p)}
-async function initMap(){if(map||!window.L)return;map=L.map('map').setView([33.6,75],8);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'© OpenStreetMap'}).addTo(map);
+const pinAt=p=>{pin&&pin.remove();pin=L.marker([p.a,p.o],{icon:L.divIcon({className:'me'})}).addTo(map)};
+function go(p){if(map){map.setView([p.a,p.o],10);pinAt(p)}load(p)}
+const BB=[[32.3,73.8],[34.9,76.8]],LA=[],LO=[];for(let i=0;i<9;i++)LA.push(+(32.3+i*.325).toFixed(3));for(let i=0;i<11;i++)LO.push(+(73.8+i*.3).toFixed(1));
+const LY={rain:{k:'precipitation',s:[[0,'#3fa9f5',0],[.1,'#3fa9f5',.5],[1,'#2fbf4a',.7],[3,'#f5d000',.75],[7,'#ff6a00',.8],[15,'#d6101f',.85],[30,'#b510d0',.85]],t:['Light','Moderate','Heavy']},
+temp:{k:'temperature_2m',s:[[-20,'#6a1bb5',.55],[-5,'#2456e0',.55],[5,'#21b3c9',.55],[15,'#43b543',.55],[25,'#f5c000',.55],[35,'#e0301e',.55]],t:['-20°C','10°C','35°C']},
+wind:{k:'wind_speed_10m',s:[[0,'#2456e0',.15],[10,'#21b3c9',.45],[20,'#43b543',.55],[35,'#f5c000',.65],[60,'#e0301e',.75]],t:['Calm','30 km/h','60+']},
+cloud:{k:'cloud_cover',s:[[0,'#ffffff',0],[100,'#ffffff',.65]],t:['Clear','Half','Overcast']}};
+let layer='rain',G=null,img,playT;
+function col(s,v){if(v==null)return[0,0,0,0];let i=0;while(i<s.length-2&&v>s[i+1][0])i++;const[a,c,x]=s[i],[b,d,y]=s[i+1],f=Math.min(1,Math.max(0,(v-a)/(b-a))),h=(q,j)=>parseInt(q.slice(1+j*2,3+j*2),16);return[0,1,2].map(j=>h(c,j)+(h(d,j)-h(c,j))*f).concat((x+(y-x)*f)*255)}
+function draw(){const L_=LY[layer],t=+$('sl').value;$('leg').style.background=`linear-gradient(90deg,${L_.s.map(x=>x[1]).join()})`;$('legt').innerHTML=L_.t.map(x=>`<span>${x}</span>`).join('');
+if(!G)return;const time=G[0].hourly.time[t];if(!time)return;$('tm').textContent=date(time.slice(0,10))+', '+time.slice(11);
+const v=(y,x)=>G[y*LO.length+x].hourly[L_.k][t],W_=120,H=104,c=document.createElement('canvas');c.width=W_;c.height=H;const x2=c.getContext('2d'),d=x2.createImageData(W_,H);
+for(let py=0;py<H;py++)for(let px=0;px<W_;px++){const gy=(1-py/(H-1))*(LA.length-1),gx=px/(W_-1)*(LO.length-1),y=Math.min(LA.length-2,gy|0),x=Math.min(LO.length-2,gx|0),fy=gy-y,fx=gx-x;
+const q=[v(y,x),v(y,x+1),v(y+1,x),v(y+1,x+1)];if(q.includes(null))continue;d.data.set(col(L_.s,(q[0]*(1-fx)+q[1]*fx)*(1-fy)+(q[2]*(1-fx)+q[3]*fx)*fy),(py*W_+px)*4)}
+x2.putImageData(d,0,0);const u=c.toDataURL();if(img)img.setUrl(u);else img=L.imageOverlay(u,BB,{opacity:1}).addTo(map)}
+async function grid(){const a=[],o=[];LA.forEach(y=>LO.forEach(x=>{a.push(y);o.push(x)}));
+try{G=[].concat(await get(`https://api.open-meteo.com/v1/forecast?latitude=${a}&longitude=${o}&hourly=precipitation,temperature_2m,wind_speed_10m,cloud_cover&past_hours=2&forecast_hours=13&${TZ}`));draw()}catch(e){$('tm').textContent='Map layer unavailable. Try again later.'}}
+function stop(){clearInterval(playT);playT=null;$('play').textContent='▶'}
+$('sl').oninput=()=>{stop();draw()};
+$('play').onclick=()=>{if(playT)return stop();$('play').textContent='❚❚';playT=setInterval(()=>{$('sl').value=(+$('sl').value+1)%15;draw()},700)};
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{layer=b.dataset.l;document.querySelectorAll('[data-l]').forEach(x=>x.className=x===b?'on':'');draw()});
+function rx(){const c=F.current,h=F.hourly,d=F.daily;$('rn').textContent=place.n;$('cw1').innerHTML=`<b>${dir(c.wind_direction_10m)} ${n(c.wind_speed_10m)} km/h</b><br>Wind`;
+const al=d.snowfall_sum[0]>=10?'Heavy snow today':d.precipitation_sum[0]>=50?'Heavy rain today':d.wind_gusts_10m_max[0]>=60?'Strong gusts today':'';$('cw2').innerHTML=`<b>${al||'No severe alert'}</b><br>Forecast based`;
+const i=Math.max(0,h.time.findIndex(t=>t.slice(0,13)>=(c.time||h.time[0]).slice(0,13)));
+$('hc').innerHTML=h.time.slice(i,i+12).map((t,j)=>`<div>${j?t.slice(11):'Now'}<br><b>${T(h.temperature_2m[i+j])}</b> ${w(h.weather_code[i+j],h.is_day[i+j]===0)[0]}<br>${w(h.weather_code[i+j])[1]}<br>💧${n(h.precipitation_probability[i+j],'%')}</div>`).join('')}
+async function initMap(){if(map||!window.L){if(!window.L)$('tm').textContent='Map could not load.';return}
+map=L.map('map',{zoomControl:false}).setView([place.a,place.o],9);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'© OpenStreetMap',className:'dk'}).addTo(map);map.attributionControl.setPosition('topright');pinAt(place);
 map.on('click',e=>go({n:`Spot ${e.latlng.lat.toFixed(2)}, ${e.latlng.lng.toFixed(2)}`,a:e.latlng.lat,o:e.latlng.lng}));
-let all=[];try{all=[].concat(await get(`https://api.open-meteo.com/v1/forecast?latitude=${P.map(p=>p.a)}&longitude=${P.map(p=>p.o)}&current=temperature_2m,weather_code,is_day&${TZ}`))}catch(e){}
-const ms=P.map((p,i)=>{const c=all[i]&&all[i].current;return L.marker([p.a,p.o],{icon:L.divIcon({className:'mk',html:p.n+(c?` ${w(c.weather_code,c.is_day===0)[0]} ${T(c.temperature_2m)}`:'')})}).on('click',()=>go(p))});
-const tidy=()=>{const used=[];ms.forEach(m=>{const q=map.project(m.getLatLng(),map.getZoom());if(used.some(u=>Math.abs(u.x-q.x)<105&&Math.abs(u.y-q.y)<34))m.remove();else{used.push(q);m.addTo(map)}})};map.on('zoomend',tidy);tidy()}
+const ms=P.map(p=>L.marker([p.a,p.o],{icon:L.divIcon({className:'mk',html:'• '+p.n})}).on('click',()=>go(p)));
+const tidy=()=>{const used=[];ms.forEach(m=>{const q=map.project(m.getLatLng(),map.getZoom());if(used.some(u=>Math.abs(u.x-q.x)<95&&Math.abs(u.y-q.y)<30))m.remove();else{used.push(q);m.addTo(map)}})};map.on('zoomend',tidy);tidy();draw();grid()}
+$('zi').onclick=()=>map&&map.zoomIn();$('zo').onclick=()=>map&&map.zoomOut();$('loc').onclick=()=>$('gps').onclick();
+$('menu').onclick=()=>page('more');$('rs').onclick=()=>{page('home');$('q').focus()};$('bell').onclick=()=>{page('home');setTimeout(()=>scrollTo({top:380,behavior:'smooth'}),100)};
 $('gps').onclick=()=>{if(!navigator.geolocation){$('msg').textContent='GPS is not supported here.';return}$('msg').textContent='Finding you…';navigator.geolocation.getCurrentPosition(g=>go({n:'My location',a:g.coords.latitude,o:g.coords.longitude}),()=>$('msg').textContent='Location was not shared. Allow location access, or search your town.',{enableHighAccuracy:true,timeout:15000})};
 $('sf').onsubmit=async e=>{e.preventDefault();const q=$('q').value.trim();if(!q)return;$('res').textContent='Searching…';const local=P.filter(p=>p.n.toLowerCase().includes(q.toLowerCase()));let far=[];
 try{far=((await get(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=10&countryCode=IN`)).results||[]).filter(r=>/jammu|kashmir/i.test(r.admin1||'')).map(r=>({n:r.name+(r.admin2?', '+r.admin2:''),a:r.latitude,o:r.longitude}))}catch(e){}
@@ -140,8 +190,10 @@ const all=[...local,...far];$('res').innerHTML=all.length?'':'No match. Tap the 
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}};
 let A=null,au=null,started=false;
 const say=(t,k='form')=>{$('e-'+k).textContent=t};const clear=()=>document.querySelectorAll('.err').forEach(e=>e.textContent='');
-function page(p){document.querySelectorAll('[data-pg]').forEach(e=>e.classList.toggle('hide',e.dataset.pg!==p));document.querySelectorAll('[data-go]').forEach(b=>b.className=b.dataset.go===p?'':'off');if(p==='map'){initMap();setTimeout(()=>map&&map.invalidateSize(),100)}}
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{$('doc').classList.add('hide');$('app').classList.remove('hide');page(b.dataset.go)});
+function page(p,t){document.querySelectorAll('[data-pg]').forEach(e=>e.classList.toggle('hide',e.dataset.pg!==p));if(t){tab=t;tabs();view()}
+document.querySelectorAll('[data-go]').forEach(b=>b.className=b.dataset.go===p&&(!b.dataset.tab||(b.dataset.tab==='today')===(tab==='today'))?'':'off');
+document.body.classList.toggle('radar',p==='map');if(p==='map'){initMap();setTimeout(()=>{if(map){map.invalidateSize();map.setView([place.a,place.o],map.getZoom())}},100)}}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{$('doc').classList.add('hide');$('app').classList.remove('hide');page(b.dataset.go,b.dataset.tab)});
 function enter(name){$('login').classList.add('hide');$('doc').classList.add('hide');$('app').classList.remove('hide');document.querySelector('nav').classList.remove('hide');$('hi').textContent=name;const gu=!!ls('guest');$('out').textContent=gu?'Sign in':'Sign out';$('del').textContent=gu?'Clear saved data':'Delete my account and data';page('home');favs();if(!started){started=true;load(place)}}
 let mode='in',conf,cap;
 $('eye').onclick=()=>{const p=$('pw');p.type=p.type==='password'?'text':'password';$('eye').setAttribute('aria-label',p.type==='text'?'Hide password':'Show password');$('eye').style.color=p.type==='text'?'#2f6fed':''};
@@ -164,14 +216,14 @@ $('otp').onclick=()=>run($('otp'),async()=>{cap=cap||new A.RecaptchaVerifier(au,
 $('ver').onclick=()=>run($('ver'),()=>conf.confirm($('code').value.trim()),true,'code');
 $('out').onclick=async()=>{ls('guest',null);if(au)await A.signOut(au);location.reload()};
 $('del').onclick=async()=>{if(!confirm(ls('guest')?'Clear saved cities and settings on this device?':'Delete your account and saved data?'))return;try{if(au&&au.currentUser)await A.deleteUser(au.currentUser);['guest','favs','unit','dark'].forEach(k=>ls(k,null));location.reload()}catch(e){alert('Sign out, sign in again, then delete.')}};
-$('unit').onclick=()=>{F_=!F_;ls('unit',F_?'f':null);if(F){now();view()}};
+$('unit').onclick=()=>{F_=!F_;ls('unit',F_?'f':null);if(F){now();view();rx()}};
 $('dark').onclick=()=>ls('dark',document.body.classList.toggle('dark')?'1':null);
 const getF=()=>{try{return JSON.parse(ls('favs'))||[]}catch(e){return[]}};
 function favs(){const l=getF();$('favs').innerHTML=l.length?'':'<small>None yet.</small>';l.forEach((p,i)=>{const r=document.createElement('div');r.className='row';const b=document.createElement('button');b.textContent=p.n;b.onclick=()=>{go(p);page('home')};const x=document.createElement('button');x.textContent='✕';x.className='off';x.onclick=()=>{l.splice(i,1);ls('favs',JSON.stringify(l));favs()};r.append(b,x);$('favs').append(r)})}
 $('fav').onclick=()=>{const l=getF();if(!l.some(p=>p.n===place.n)){l.push(place);ls('favs',JSON.stringify(l));favs()}};
 let rl,timer;
-$('radar').onclick=async()=>{if(!map)return;if(rl){clearInterval(timer);rl.forEach(l=>l.remove());rl=null;$('radar').textContent='Rain radar: off';$('rt').textContent='Tap a town or any spot.';return}
-try{const j=await get('https://api.rainviewer.com/public/weather-maps.json');const f=j.radar.past.slice(-6);rl=f.map(x=>L.tileLayer(j.host+x.path+'/256/{z}/{x}/{y}/2/1_1.png',{opacity:0,maxNativeZoom:7}).addTo(map));let i=0;const step=()=>{rl.forEach((l,k)=>l.setOpacity(k===i?.7:0));$('rt').textContent='Radar '+new Date(f[i].time*1000).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})+' (coverage may be incomplete in hills)';i=(i+1)%f.length};step();timer=setInterval(step,700);$('radar').textContent='Rain radar: on'}catch(e){$('rt').textContent='Radar is not available right now.'}};
+$('radar').onclick=async()=>{if(!map)return;if(rl){clearInterval(timer);rl.forEach(l=>l.remove());rl=null;$('rt').textContent='Forecast model, not radar';return}
+try{const j=await get('https://api.rainviewer.com/public/weather-maps.json');const f=j.radar.past.slice(-6);rl=f.map(x=>L.tileLayer(j.host+x.path+'/256/{z}/{x}/{y}/2/1_1.png',{opacity:0,maxNativeZoom:7}).addTo(map));let i=0;const step=()=>{rl.forEach((l,k)=>l.setOpacity(k===i?.7:0));$('rt').textContent='Live radar '+new Date(f[i].time*1000).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})+' (may be empty here)';i=(i+1)%f.length};step();timer=setInterval(step,700)}catch(e){$('rt').textContent='Live radar unavailable.'}};
 const U='Last updated: 1 January 2027';
 const DOCS={privacy:['Privacy Policy',`If you create an account, Google Firebase stores your sign-in details (email or phone number, and name if your provider shares it). Passwords are handled by Firebase; this site never stores them itself. Guest mode needs no account. Favourites and settings stay in your browser. We do not sell your data.`],
 terms:['Terms & Conditions',`This free service shows weather information for general use. Do not misuse, attack or copy it in bulk. We may change or stop the service. Indian law applies.`],
