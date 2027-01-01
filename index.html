@@ -1,5 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Deodar Forecasting</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1e6fd9"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#0d1b2e;color:#eef4ff}
@@ -88,7 +89,7 @@ h1.pt{font-size:2.4rem;margin:8px 0}
 <label><input type="checkbox" id="age"> I am 13 or older and accept the <a href="#" data-p="terms">Terms</a> and <a href="#" data-p="privacy">Privacy Policy</a></label><div class="err" id="e-age"></div>
 <button id="sub">Sign in</button><div class="err" id="e-form"></div></form>
 <p><span id="q2">New here?</span> <button type="button" id="up" class="link">Sign up</button></p>
-<button id="guest" class="off" style="width:100%">Continue as guest</button></section>
+<button id="guest" class="off" style="width:100%">Continue as guest</button><button type="button" class="inst" style="width:100%;margin-top:10px">⬇ Install app</button><p class="insth hide"></p></section>
 <section id="app" class="hide">
 <div data-pg="home"><form id="sf" class="row"><input id="q" placeholder="Search city or village"><button>🔍</button><button type="button" id="gps">📍</button></form><div id="res"></div>
 <div id="msg" class="low"></div><div id="now">Loading…</div></div>
@@ -105,6 +106,7 @@ h1.pt{font-size:2.4rem;margin:8px 0}
 <div class="card"><small id="hi"></small><div id="cur"></div></div>
 <div class="card list"><button class="set" id="unit"><i style="background:#f97316">°</i>Temperature<span id="uv_t"></span></button><button class="set" id="wu"><i style="background:#0d9488">≋</i>Wind speed<span id="uv_w"></span></button><button class="set" id="dark"><i style="background:#2563eb">☾</i>Dark mode<span id="uv_d"></span></button><button class="set" id="fav"><i style="background:#db2777">☆</i>Save this city<span id="uv_f"></span></button></div>
 <div class="card"><div class="hd">Saved locations</div><div id="favs"></div></div>
+<div class="card"><div class="hd">App</div><button type="button" class="inst">⬇ Install app</button><p class="insth hide"></p></div>
 <div class="card"><div class="hd">Account</div><div class="row"><button id="out">Sign out</button><button id="del" class="off">Delete my account and data</button></div></div>
 <details class="card"><summary><b>Legal, privacy and contact</b></summary><div id="links"></div></details>
 <p><small>Data: <a href="https://open-meteo.com/">Open-Meteo</a>, radar: <a href="https://www.rainviewer.com/">RainViewer</a>, map © OpenStreetMap.</small></p></div>
@@ -287,4 +289,13 @@ document.querySelectorAll('[data-p]').forEach(a=>a.onclick=e=>{e.preventDefault(
 $('back').onclick=()=>{$('doc').classList.add('hide');(started?$('app'):$('login')).classList.remove('hide')};
 F_=ls('unit')==='f';MPH=ls('wind')==='m';if(ls('dark'))document.body.classList.add('dark');
 if(ls('guest'))enter('Guest');else if(FIREBASE.apiKey)fb();
+
+// Installable app
+let ask=null;const insts=document.querySelectorAll('.inst'),hint=t=>document.querySelectorAll('.insth').forEach(e=>{e.textContent=t;e.classList.toggle('hide',!t)});
+const gone=()=>insts.forEach(b=>b.classList.add('hide'));
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)gone();
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;hint('')});
+addEventListener('appinstalled',()=>{gone();hint('App installed. Find it on your home screen.')});
+insts.forEach(b=>b.onclick=async()=>{if(ask){const a=ask;ask=null;a.prompt()}else hint(/iphone|ipad/i.test(navigator.userAgent)?'In Safari, tap Share, then Add to Home Screen.':'In Chrome, tap the ⋮ menu, then Add to Home screen or Install app.')});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
