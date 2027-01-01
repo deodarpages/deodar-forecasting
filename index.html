@@ -136,16 +136,16 @@ nav #plus{background:linear-gradient(45deg,#f6a13c,#d6249f,#5b51d8);color:#fff;b
 <div id="chipsT"><button data-s="1">-1h</button><button data-s="2" class="on">Now</button><button data-s="3">+1h</button><button data-s="4">+2h</button></div><div id="leg"></div><div id="legt"></div><div id="hc"></div></div></div>
 <div data-pg="more" class="hide"><h1 class="pt">More</h1>
 <div class="card prof"><div id="av">G</div><div style="min-width:0"><b id="hi"></b><span class="badge">✓ Free</span><div id="cur" class="hide"></div></div></div>
+<div id="comm" class="card hide"><p id="cid"></p><p id="ban" class="hide"></p><button type="button" id="edit">✏️ Edit profile</button><div id="ebox" class="hide"><p><b>Profile photo</b><br><input id="me" type="file" accept="image/*"></p><input id="cn" placeholder="Name" maxlength="40" style="width:100%;box-sizing:border-box;margin:4px 0"><input id="ch" placeholder="Username" maxlength="20" style="width:100%;box-sizing:border-box;margin:4px 0"><input id="cbio" placeholder="Bio" maxlength="150" style="width:100%;box-sizing:border-box;margin:4px 0"><input id="cpl" placeholder="Favourite places" maxlength="100" style="width:100%;box-sizing:border-box;margin:4px 0"><input id="ct" placeholder="Town (optional)" maxlength="40" style="width:100%;box-sizing:border-box;margin:4px 0"><button type="button" id="csave">Save profile</button><p><small>Signed-in users can see your profile. Your ID never changes.</small></p></div><div id="adm" class="hide"><b>Admin (only you)</b><p>Total users: <span id="total"></span></p><input id="bt" placeholder="Announcement (empty to remove)" maxlength="200" style="width:100%;box-sizing:border-box;margin:4px 0"><button type="button" id="bs">Post banner</button></div><p id="cmsg"></p></div>
 <div class="sec">Settings</div><div class="card list"><button type="button" class="set" id="unit"><i style="background:#f97316">°</i>Temperature<span id="uv_t"></span></button><button type="button" class="set" id="wu"><i style="background:#0d9488">≋</i>Wind speed<span id="uv_w"></span></button><button type="button" class="set" id="dark"><i style="background:#7c3aed">☾</i>Dark mode<span id="uv_d"></span></button><button type="button" class="set" id="fav"><i style="background:#db2777">☆</i>Save this city<span id="uv_f"></span></button><button type="button" class="set" id="ml"><i style="background:#0891b2">⚲</i>Saved locations<span id="uv_n"></span></button><button type="button" class="set" id="wa"><i style="background:#e11d48">!</i>Weather alerts<span ></span></button></div>
 <div class="sec">General</div><div class="card list"><button type="button" class="set inst" data-x><i style="background:#16a34a">⬇</i>Install app<span ></span></button><button type="button" class="set" data-p="privacy"><i style="background:#64748b">⛨</i>Privacy &amp; Data<span ></span></button><button type="button" class="set" data-p="contact"><i style="background:#f59e0b">?</i>Help &amp; Support<span ></span></button><button type="button" class="set" data-p="disc"><i style="background:#2563eb">i</i>About &amp; Disclaimer<span ></span></button></div><p class="insth hide"></p>
 <div class="card" id="favc"><div class="hd">Saved locations</div><div id="favs"></div></div>
 <details class="card"><summary><b>All legal pages</b></summary><div id="links"></div></details>
-<div id="comm" class="card hide"><b>My profile</b><p id="cid"></p><p id="ban" class="hide"></p><input id="cn" placeholder="Name" style="width:100%;margin:4px 0"><input id="ch" placeholder="Username" style="width:100%;margin:4px 0"><input id="ct" placeholder="Town (optional)" style="width:100%;margin:4px 0"><button type="button" id="csave">Save profile</button><p><small>Signed-in users can see your name, username, town and ID.</small></p><div id="adm" class="hide"><b>Admin</b><p>Total users: <span id="total"></span></p><input id="bt" placeholder="Announcement (empty to remove)" style="width:100%;margin:4px 0"><button type="button" id="bs">Post banner</button></div><p id="cmsg2"></p></div>
 <button id="out">Log Out</button><button type="button" id="del">Delete my account and data</button>
 <p style="text-align:center"><small>Deodar Forecasting<br>Data: <a href="https://open-meteo.com/">Open-Meteo</a>, radar: <a href="https://www.rainviewer.com/">RainViewer</a>, map © OpenStreetMap.</small></p></div>
 </section>
 <section id="doc" class="card hide"><button id="back">← Back</button><div id="legal"></div></section>
-<div data-pg="chat" class="hide"><div class="card" id="cout">Sign in to use Chat.</div><div id="cin" class="hide"><header><h2>🌎 World Chat</h2><small id="dev"></small><div class="tabs"><button type="button" data-c="wtab" class="sel">World Chat</button><button type="button" data-c="ptab">Feed</button><button type="button" data-c="ftab">Friends</button></div></header><p id="cmsg2"></p><section id="wtab"><div class="pin">📌 Be kind. Never share your phone number or address.</div><div id="msgs"></div><div class="bar"><input id="mtext" placeholder="Message World Chat…" maxlength="500"><button type="button" id="msend">➤</button></div></section><section id="ptab" class="hide"><div class="card"><input id="ptext" placeholder="Say something" maxlength="500"><input id="pfile" type="file" accept="image/*,video/*"><button type="button" id="psend">Post</button><small> Reels: 15s max</small></div><div id="feed"></div></section><section id="ftab" class="hide"><div class="card"><b>My profile photo</b><br><small>Everyone signed in can see it.</small><input id="me" type="file" accept="image/*"></div><div class="card"><input id="fq" placeholder="Username or ID number" maxlength="40"><button type="button" id="fadd">Add friend</button><div id="fl"></div></div></section></div></div>
+<div data-pg="chat" class="hide"><div class="card" id="cout">Sign in to use Chat.</div><div id="cin" class="hide"><header><h2>🌎 World Chat</h2><small id="dev"></small><div class="tabs"><button type="button" data-c="wtab" class="sel">World Chat</button><button type="button" data-c="ptab">Feed</button><button type="button" data-c="ftab">Friends</button></div></header><p id="cmsg2"></p><section id="wtab"><div class="pin">📌 Be kind. Never share your phone number or address.</div><div id="msgs"></div><div class="bar"><input id="mtext" placeholder="Message World Chat…" maxlength="500"><button type="button" id="msend">➤</button></div></section><section id="ptab" class="hide"><div class="card"><input id="ptext" placeholder="Say something" maxlength="500"><input id="pfile" type="file" accept="image/*,video/*"><button type="button" id="psend">Post</button><small> Reels: 15s max</small></div><div id="feed"></div></section><section id="ftab" class="hide"><div class="card"><input id="fq" placeholder="Username or ID number" maxlength="40"><button type="button" id="fadd">Add friend</button><div id="fl"></div></div></section></div></div>
 </main><nav class="hide"><button data-go="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Home</button><button data-go="map"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg>Radar</button><button data-go="forecast" data-tab="today"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Hourly</button><button type="button" id="plus" aria-label="New post">+</button><button data-go="forecast" data-tab="days"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Daily</button><button data-go="chat"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Chat</button><button data-go="more"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>More</button></nav>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
@@ -363,7 +363,7 @@ async function show(){
   me=(await S.getDoc(D('users',uid))).data();
   $('comm').classList.remove('hide');
   $('cid').textContent='ID #'+me.no+' · joined '+(me.joined?me.joined.toDate().toLocaleDateString('en-IN'):'today');
-  $('cn').value=me.name;$('ch').value=me.handle;$('ct').value=me.town;
+  $('cn').value=me.name;$('ch').value=me.handle;$('ct').value=me.town;$('cbio').value=me.bio||'';$('cpl').value=me.places||'';
   const b=await S.getDoc(D('meta','banner')),t=b.exists()?b.data().text:'';
   $('ban').textContent=t;$('ban').classList.toggle('hide',!t);
   if(me.no===1){
@@ -457,6 +457,7 @@ $('psend').onclick=async()=>{
   }catch(e){fail(e)}
   $('psend').disabled=false;
 };
+$('edit').onclick=()=>$('ebox').classList.toggle('hide');
 $('csave').onclick=async()=>{
   const h=$('ch').value.trim().toLowerCase(),name=$('cn').value.trim(),town=$('ct').value.trim();
   if(!/^[a-z0-9_]{3,20}$/.test(h))return msg('Username: 3 to 20 letters, numbers or _');
@@ -467,7 +468,7 @@ $('csave').onclick=async()=>{
         if((await t.get(D('usernames',h))).exists())throw new Error('that username is taken');
         t.set(D('usernames',h),{uid});t.delete(D('usernames',me.handle));
       }
-      t.update(D('users',uid),{name,town,handle:h});
+      t.update(D('users',uid),{name,town,handle:h,bio:$('cbio').value.trim(),places:$('cpl').value.trim()});
     });
     await show();msg('Saved.');
   }catch(e){fail(e)}
@@ -493,7 +494,7 @@ async function friends(){
   const all=await Promise.all(r.docs.map(d=>S.getDoc(D('users',d.id))));
   $('fl').replaceChildren(...all.filter(d=>d.exists()).map(d=>{
     const x=d.data(),p=document.createElement('p');
-    p.textContent=x.name+' @'+x.handle+' #'+x.no+(x.town?' · '+x.town:'');return p;
+    p.textContent=[x.name+' @'+x.handle+' #'+x.no,x.town,x.bio,x.places].filter(Boolean).join(' · ');return p;
   }));
 }
 $('bs').onclick=async()=>{
