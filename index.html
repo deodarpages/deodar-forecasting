@@ -105,11 +105,23 @@ body.auth.dark,body.more.dark{background:#05070c;color:#eef4ff}body.dark .card,b
 .pin{background:#eef4ff;border-radius:12px;padding:10px;margin:10px 0;font-size:.85rem}
 .msg{display:flex;gap:10px;margin:12px 0}.av{width:40px;height:40px;flex:none;border-radius:50%;object-fit:cover;background:linear-gradient(45deg,#f6a13c,#d6249f,#5b51d8);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
 .bub{background:#f1f2f4;border-radius:16px;padding:8px 12px;margin:3px 0;word-break:break-word}.msg small{color:#888}.msg button{font-size:.7rem}
-.bar{position:sticky;bottom:0;display:flex;gap:6px;background:#fff;padding:8px 0}.bar input{flex:1}
+.chatbar{position:sticky;bottom:0;display:flex;gap:6px;background:#fff;padding:8px 0}.chatbar input{flex:1}
 nav #plus{background:linear-gradient(45deg,#f6a13c,#d6249f,#5b51d8);color:#fff;border-radius:50%;width:48px;height:48px;font-size:1.6rem;align-self:center}
 #comm input{background:#fff;color:#111;border:1px solid #c5cfe0;border-radius:12px;padding:10px}#comm button{background:#0a6cf0;color:#fff;border:0;border-radius:12px;padding:10px 16px}#cid{font-weight:700;margin-top:4px}
 .prof .badge.vipb{background:#d50000;color:#fff;font-weight:700}
 .msg.vip{background:linear-gradient(135deg,#ff1f1f,#a80000);color:#fff;border-radius:18px;padding:10px;box-shadow:0 4px 14px rgba(213,0,0,.4)}.msg.vip .bub{background:rgba(255,255,255,.16);color:#fff}.msg.vip small{color:#ffe3e3}[data-pg=chat] .msg.vip button{background:rgba(255,255,255,.22);color:#fff}
+[data-pg=chat] small,body.dark [data-pg=chat] small{color:#555}[data-pg=chat] .msg.vip small{color:#ffe3e3}
+body.dark [data-pg=chat] .card{background:#f3f4f6!important}#cmsg2{color:#b42318;font-weight:600}
+.shead{display:flex;align-items:center;gap:10px}.shead div:nth-child(2){flex:1;min-width:0}.shead small{display:block}
+.short img:not(.av),.short video{width:100%;max-height:70vh;object-fit:contain;background:#000;border-radius:14px;margin-top:8px}
+.stitle{font-weight:600;margin:8px 0 4px;word-break:break-word}[data-pg=chat] .follow{background:#0a6cf0;color:#fff}
+#pm,#upl{position:fixed;inset:0;z-index:1100;color:#111}#pm.hide,#upl.hide{display:none}
+#pm{background:rgba(0,0,0,.5);display:flex;align-items:flex-end}#pm>div{width:100%;max-width:520px;margin:auto auto 0;background:#fff;border-radius:22px 22px 0 0;padding:12px}
+#pm button{display:block;width:100%;margin:6px 0;min-height:52px;background:#eef0f4;color:#111;font-weight:600}
+#upl{background:#fff;overflow:auto;padding:16px}#upl>div{max-width:520px;margin:auto}#upl button{background:#0a6cf0;color:#fff}
+#upl input{background:#fff;color:#111;border:1px solid #bbb;margin:10px 0}#upl #pclose{background:#eef0f4;color:#111}
+#prev img,#prev video{width:100%;max-height:45vh;object-fit:contain;background:#000;border-radius:14px}
+#psend{width:100%;min-height:52px;font-weight:700}#psend:disabled{opacity:.5}#pbar{width:100%;height:14px;margin-top:10px}#pmsg{font-weight:600}
 </style></head><body><main>
 <section id="login" class="card"><div class="top"><button type="button" class="link" data-p="contact">Help</button></div>
 <img src="icon-192.png" width="84" height="84" alt="Deodar Forecasting logo" style="border-radius:20px"><h2 class="brand">Deodar <b>Forecasting</b></h2><p class="sub">Weather for Jammu &amp; Kashmir.</p>
@@ -148,8 +160,11 @@ nav #plus{background:linear-gradient(45deg,#f6a13c,#d6249f,#5b51d8);color:#fff;b
 <p style="text-align:center"><small>Deodar Forecasting<br>Data: <a href="https://open-meteo.com/">Open-Meteo</a>, radar: <a href="https://www.rainviewer.com/">RainViewer</a>, map © OpenStreetMap.</small></p></div>
 </section>
 <section id="doc" class="card hide"><button id="back">← Back</button><div id="legal"></div></section>
-<div data-pg="chat" class="hide"><div class="card" id="cout">Sign in to use Chat.</div><div id="cin" class="hide"><header><h2>🌎 World Chat</h2><small id="dev"></small><div class="tabs"><button type="button" data-c="wtab" class="sel">World Chat</button><button type="button" data-c="ptab">Feed</button><button type="button" data-c="ftab">Friends</button></div></header><p id="cmsg2"></p><section id="wtab"><div class="pin">📌 Be kind. Never share your phone number or address.</div><div id="msgs"></div><div class="bar"><input id="mtext" placeholder="Message World Chat…" maxlength="500"><button type="button" id="msend">➤</button></div></section><section id="ptab" class="hide"><div class="card"><input id="ptext" placeholder="Say something" maxlength="500"><input id="pfile" type="file" accept="image/*,video/*"><button type="button" id="psend">Post</button><small> Reels: 15s max</small></div><div id="feed"></div></section><section id="ftab" class="hide"><div class="card"><input id="fq" placeholder="Username or ID number" maxlength="40"><button type="button" id="fadd">Add friend</button><div id="fl"></div></div></section></div></div>
-</main><nav class="hide"><button data-go="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Home</button><button data-go="map"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg>Radar</button><button data-go="forecast" data-tab="today"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Hourly</button><button type="button" id="plus" aria-label="New post">+</button><button data-go="forecast" data-tab="days"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Daily</button><button data-go="chat"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Chat</button><button data-go="more"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>More</button></nav>
+<div data-pg="chat" class="hide"><div class="card" id="cout">Sign in to use Chat.</div><div id="cin" class="hide"><header><h2>🌎 World Chat</h2><small id="dev"></small><div class="tabs"><button type="button" data-c="wtab" class="sel">World Chat</button><button type="button" data-c="ptab">Shorts</button><button type="button" data-c="ftab">Friends</button></div></header><p id="cmsg2"></p><section id="wtab"><div class="pin">📌 Be kind. Never share your phone number or address.</div><div id="msgs"></div><div class="chatbar"><input id="mtext" placeholder="Message World Chat…" maxlength="500"><button type="button" id="msend">➤</button></div></section><section id="ptab" class="hide"><div id="feed"></div></section><section id="ftab" class="hide"><div class="card"><input id="fq" placeholder="Username or ID number" maxlength="40"><button type="button" id="fadd">Add friend</button><div id="fl"></div></div></section></div></div>
+</main>
+<div id="pm" class="hide"><div><button type="button" id="pm-s">▶ Watch Shorts</button><button type="button" id="pm-p">📷 Post a photo</button><button type="button" id="pm-r">🎬 Upload a reel (15 seconds max)</button><button type="button" id="pm-x">Cancel</button></div></div>
+<div id="upl" class="hide"><div><button type="button" id="pclose">✕ Close</button><h2 id="uhead"></h2><input id="pfile" type="file"><div id="prev"></div><input id="ptext" placeholder="Write a title" maxlength="100"><button type="button" id="psend">Upload</button><progress id="pbar" class="hide" max="100" value="0"></progress><p id="pmsg" role="status"></p></div></div>
+<nav class="hide"><button data-go="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Home</button><button data-go="map"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg>Radar</button><button data-go="forecast" data-tab="today"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Hourly</button><button type="button" id="plus" aria-label="New post">+</button><button data-go="forecast" data-tab="days"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Daily</button><button data-go="chat"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Chat</button><button data-go="more"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>More</button></nav>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 // Firebase web settings (these are meant to be public).
@@ -339,6 +354,7 @@ if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)gone()
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;hint('')});
 addEventListener('appinstalled',()=>{gone();hint('App installed. Find it on your home screen.')});
 insts.forEach(b=>b.onclick=async()=>{if(ask){const a=ask;ask=null;a.prompt()}else hint(/iphone|ipad/i.test(navigator.userAgent)?'In Safari, tap Share, then Add to Home Screen.':'In Chrome, tap the ⋮ menu, then Add to Home screen or Install app.')});
+$('plus').onclick=()=>alert('Sign in to post. If you are already signed in, wait a few seconds and try again.');
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script><script type="module">
 const V='https://www.gstatic.com/firebasejs/10.12.2/';
@@ -393,9 +409,42 @@ const remove=(ref,after)=>el('button','Delete',async()=>{if(confirm('Delete this
 const av=p=>{if(String(p.photo||'').startsWith('https://res.cloudinary.com/')){const m=el('img');m.className='av';m.src=p.photo.replace('/upload/','/upload/c_fill,w_100,h_100/');return m}const d=el('div',(p.name||'?')[0].toUpperCase());d.className='av';return d};
 const sub=c=>{for(const t of ['wtab','ptab','ftab'])$(t).classList.toggle('hide',t!==c);document.querySelectorAll('[data-c]').forEach(b=>b.className=b.dataset.c===c?'sel':'')};
 document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>sub(b.dataset.c));
-$('plus').onclick=()=>{document.querySelector('nav [data-go=chat]').click();if(started2){sub('ptab');$('ptext').focus()}};
-async function upload(file,type){const body=new FormData();body.append('file',file);body.append('upload_preset',PRESET);
-  const r=await(await fetch(`https://api.cloudinary.com/v1_1/${CLOUD}/${type}/upload`,{method:'POST',body})).json();if(!r.secure_url)throw new Error(r.error?.message||'upload failed');return r.secure_url}
+const openChat=t=>{document.querySelector('nav [data-go=chat]').click();sub(t);document.querySelector('[data-pg=chat]').scrollTop=0};
+let kind='image',busy=false,preview='';
+const pauseAll=except=>document.querySelectorAll('video').forEach(v=>v!==except&&v.pause());
+document.addEventListener('play',e=>pauseAll(e.target),true);
+document.querySelectorAll('[data-go],[data-c]').forEach(b=>b.addEventListener('click',()=>pauseAll()));
+const pick=k=>{
+  kind=k;$('pm').classList.add('hide');pauseAll();
+  $('uhead').textContent=k==='video'?'Upload a reel':'Post a photo';
+  $('pfile').accept=k+'/*';$('pfile').value='';$('ptext').value='';$('prev').replaceChildren();$('pmsg').textContent='';$('pbar').classList.add('hide');
+  $('upl').classList.remove('hide');
+};
+$('plus').onclick=()=>{if(!started2){openChat('wtab');msg('Sign in to post. If you are signed in, wait a few seconds.');return}$('pm').classList.remove('hide')};
+$('pm-x').onclick=()=>$('pm').classList.add('hide');
+$('pm').onclick=e=>{if(e.target===$('pm'))$('pm').classList.add('hide')};
+$('pm-s').onclick=()=>{$('pm').classList.add('hide');openChat('ptab');feed().catch(fail)};
+$('pm-p').onclick=()=>pick('image');
+$('pm-r').onclick=()=>pick('video');
+$('pclose').onclick=()=>{if(busy)return;pauseAll();$('upl').classList.add('hide')};
+$('pfile').onchange=()=>{
+  const f=$('pfile').files[0];if(preview)URL.revokeObjectURL(preview);$('prev').replaceChildren();$('pmsg').textContent='';if(!f)return;
+  const m=document.createElement(kind==='video'?'video':'img');preview=URL.createObjectURL(f);m.src=preview;if(kind==='video'){m.controls=true;m.playsInline=true}$('prev').append(m);
+};
+function upload(file,type,progress){return new Promise((ok,no)=>{
+  const body=new FormData();body.append('file',file);body.append('upload_preset',PRESET);
+  const x=new XMLHttpRequest();x.open('POST',`https://api.cloudinary.com/v1_1/${CLOUD}/${type}/upload`);
+  if(progress)x.upload.onprogress=e=>{if(e.lengthComputable)progress(Math.round(e.loaded/e.total*100))};
+  x.onerror=()=>no(new Error('no internet connection, or the upload was blocked'));
+  x.onload=()=>{let r={};try{r=JSON.parse(x.responseText)}catch(e){}r.secure_url?ok(r.secure_url):no(new Error(r.error?.message||'upload failed ('+x.status+')'))};
+  x.send(body);
+})}
+async function shrink(file){
+  if(file.size<=9e6)return file;
+  const i=await createImageBitmap(file),k=Math.min(1,2000/Math.max(i.width,i.height)),c=document.createElement('canvas');
+  c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);
+  return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('could not read the photo')),'image/jpeg',.85));
+}
 $('me').onchange=async()=>{const f=$('me').files[0];if(!f)return;try{if(f.size>10e6)throw new Error('that photo is too big');msg('Uploading…');await S.updateDoc(D('users',uid),{photo:await upload(f,'image')});delete people[uid];await show();msg('Photo saved.')}catch(e){fail(e)}};
 function chat(){
   if(started2)return;started2=true;
@@ -414,12 +463,16 @@ function chat(){
 async function feed(){
   const r=await S.getDocs(S.query(C('posts'),S.orderBy('at','desc'),S.limit(20)));
   const f=await S.getDocs(C('users',uid,'following')),mine=new Set(f.docs.map(d=>d.id));
-  $('feed').replaceChildren(...await Promise.all(r.docs.map(d=>card(d,mine))));
+  const cards=await Promise.all(r.docs.map(d=>card(d,mine)));
+  $('feed').replaceChildren(...(cards.length?cards:[el('p','No posts yet. Tap + to add the first one.')]));
 }
 async function card(d,mine){
-  const x=d.data(),box=el('div');box.className='card';
-  box.append(el('b',tag(await who(x.by))),el('p',x.text));
-  if(x.url){const v=el(x.type==='video'?'video':'img');v.src=x.url;v.style.width='100%';if(x.type==='video'){v.controls=true;v.playsInline=true}box.append(v)}
+  const x=d.data(),u=await who(x.by),box=el('div');box.className='card short';
+  const head=el('div'),info=el('div');head.className='shead';
+  info.append(el('b',(u.name||'User')+(u.no===1?' ✔ Developer':'')),el('small',u.handle?'@'+u.handle:''));
+  head.append(av(u),info);box.append(head);
+  if(x.url){const v=el(x.type==='video'?'video':'img');v.src=x.url;if(x.type==='video'){v.controls=true;v.playsInline=true;v.loop=true;v.preload='metadata'}box.append(v)}
+  if(x.text){const t=el('p',x.text);t.className='stitle';box.append(t)}
   const likes=C('posts',d.id,'likes'),mylike=D('posts',d.id,'likes',uid),coms=C('posts',d.id,'comments'),list=el('div');
   let liked=(await S.getDoc(mylike)).exists(),n=(await S.getCountFromServer(likes)).data().count;
   const lb=el('button','',async()=>{liked?await S.deleteDoc(mylike):await S.setDoc(mylike,{at:now()});liked=!liked;n+=liked?1:-1;draw()});
@@ -436,10 +489,11 @@ async function card(d,mine){
     if(navigator.share)await navigator.share({text:t}).catch(()=>{});else{await navigator.clipboard.writeText(t);b.textContent='Copied'}
   }));
   if(x.by!==uid){
-    const ref=D('users',uid,'following',x.by),fb=el('button',mine.has(x.by)?'Following ✓':'Follow',async()=>{
+    const ref=D('users',uid,'following',x.by),fb=el('button','',async()=>{
       mine.has(x.by)?(await S.deleteDoc(ref),mine.delete(x.by)):(await S.setDoc(ref,{at:now()}),mine.add(x.by));
-      fb.textContent=mine.has(x.by)?'Following ✓':'Follow';
-    });bar.append(fb);
+      document.querySelectorAll('.follow').forEach(b=>{if(b.dataset.by===x.by)b.textContent=mine.has(x.by)?'Following ✓':'Follow'});
+    });
+    fb.className='follow';fb.dataset.by=x.by;fb.textContent=mine.has(x.by)?'Following ✓':'Follow';head.append(fb);
   }
   bar.append(own(x.by)?remove(d.ref,()=>box.remove()):report('posts/'+d.id));
   box.append(bar,list);return box;
@@ -447,21 +501,29 @@ async function card(d,mine){
 $('msend').onclick=async()=>{const t=$('mtext').value.trim();if(!t)return;try{$('mtext').value='';await S.addDoc(C('chat'),{by:uid,text:t,at:now()})}catch(e){fail(e)}};
 const seconds=file=>new Promise((ok,no)=>{const v=document.createElement('video');v.preload='metadata';v.onloadedmetadata=()=>{URL.revokeObjectURL(v.src);ok(v.duration)};v.onerror=()=>no(new Error('could not read the video'));v.src=URL.createObjectURL(file)});
 $('psend').onclick=async()=>{
-  const text=$('ptext').value.trim(),file=$('pfile').files[0];if(!text&&!file)return;
-  $('psend').disabled=true;
+  const text=$('ptext').value.trim(),file=$('pfile').files[0],say=t=>$('pmsg').textContent=t;
+  if(!file)return say(kind==='video'?'Choose a video first.':'Choose a photo first.');
+  if(!text)return say('Write a title first.');
+  busy=true;$('psend').disabled=true;
+  let step='Checking the file';
   try{
-    let url='',type='text';
-    if(file){
-      if(!CLOUD)throw new Error('photo and reel uploads are not set up yet');
-      type=file.type.startsWith('video')?'video':'image';
-      if(type==='video'&&!(await seconds(file)<=15.5))throw new Error('reels can be 15 seconds at most');
-      if(file.size>(type==='video'?20e6:10e6))throw new Error('that file is too big');
-      url=await upload(file,type);
-    }
-    await S.addDoc(C('posts'),{by:uid,text,url,type,at:now()});
-    $('ptext').value='';$('pfile').value='';await feed();
-  }catch(e){fail(e)}
-  $('psend').disabled=false;
+    say(step+'…');
+    if(!file.type.startsWith(kind+'/'))throw new Error('that is not a '+(kind==='video'?'video':'photo'));
+    let send=file;
+    if(kind==='video'){
+      if(!(await seconds(file)<=15.5))throw new Error('reels can be 15 seconds at most');
+      if(file.size>50e6)throw new Error('that video is over 50 MB');
+    }else send=await shrink(file);
+    step='Uploading';say(step+'…');$('pbar').value=0;$('pbar').classList.remove('hide');
+    const url=await upload(send,kind,p=>{$('pbar').value=p;say('Uploading… '+p+'%')});
+    step='Saving the post';say(step+'…');
+    await S.addDoc(C('posts'),{by:uid,text,url,type:kind,at:now()});
+    $('upl').classList.add('hide');pauseAll();openChat('ptab');msg('');
+    await feed().catch(fail);
+  }catch(e){
+    say(step+' failed: '+(e.code==='permission-denied'?'Firebase rules blocked it.':(e.message||e.code)));
+  }
+  busy=false;$('psend').disabled=false;$('pbar').classList.add('hide');
 };
 $('edit').onclick=()=>$('ebox').classList.toggle('hide');
 $('csave').onclick=async()=>{
